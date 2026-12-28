@@ -1,6 +1,7 @@
 
 
 // Added by the Audit-Logging plugin:
+grails.plugin.springsecurity.failureHandler.defaultFailureUrl = '/login/login'
 grails.plugin.springsecurity.auth.loginFormUrl = '/login/login'  //va a login y no a auth
 grails.plugin.springsecurity.successHandler.alwaysUseDefault = true
 grails.plugin.springsecurity.successHandler.defaultTargetUrl = '/login/perfiles'
