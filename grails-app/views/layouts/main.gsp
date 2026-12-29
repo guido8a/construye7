@@ -7,6 +7,7 @@
     <asset:link rel="icon" href="favicon.ico" type="image/x-ico"/>
     <asset:javascript src="application.js"/>
     <asset:stylesheet src="application.css"/>
+    <asset:stylesheet src="tedein.css"/>
     <g:layoutHead/>
 
     <style>

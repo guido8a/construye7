@@ -5,305 +5,305 @@
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <title>Parámetros</title>
 
-    <style type="text/css">
-    :root {
-        --brand-primary: #00485a;
-        --brand-accent: #00a3a3;
-        --brand-gradient: linear-gradient(135deg, #003a4a 0%, #006b7a 100%);
-        --card-bg: #ffffff;
-        --text-primary: #1a2b33;
-        --text-secondary: #5a6b73;
-        --border-soft: #e3e9ee;
-        --radius-lg: 18px;
-        --radius-md: 12px;
-        --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-    }
+%{--    <style type="text/css">--}%
+%{--    :root {--}%
+%{--        --brand-primary: #00485a;--}%
+%{--        --brand-accent: #00a3a3;--}%
+%{--        --brand-gradient: linear-gradient(135deg, #003a4a 0%, #006b7a 100%);--}%
+%{--        --card-bg: #ffffff;--}%
+%{--        --text-primary: #1a2b33;--}%
+%{--        --text-secondary: #5a6b73;--}%
+%{--        --border-soft: #e3e9ee;--}%
+%{--        --radius-lg: 18px;--}%
+%{--        --radius-md: 12px;--}%
+%{--        --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);--}%
+%{--    }--}%
 
-    <g:if test="${janus.Parametros.findByEmpresaLike('SEP-C-GADPP')}">
-    :root {
-        --brand-primary: #418073;
-        --brand-accent: #5fb8a5;
-        --brand-gradient: linear-gradient(135deg, #317063 0%, #5fb8a5 100%);
-    }
-    </g:if>
+%{--    <g:if test="${janus.Parametros.findByEmpresaLike('SEP-C-GADPP')}">--}%
+%{--    :root {--}%
+%{--        --brand-primary: #418073;--}%
+%{--        --brand-accent: #5fb8a5;--}%
+%{--        --brand-gradient: linear-gradient(135deg, #317063 0%, #5fb8a5 100%);--}%
+%{--    }--}%
+%{--    </g:if>--}%
 
-    body {
-        font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
-        background: #f4f7f9;
-        color: var(--text-primary);
-    }
+%{--    body {--}%
+%{--        font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;--}%
+%{--        background: #f4f7f9;--}%
+%{--        color: var(--text-primary);--}%
+%{--    }--}%
 
-    .params-page {
-        max-width: 1200px;
-        margin: 24px auto 40px;
-        padding: 0 16px;
-    }
+%{--    .params-page {--}%
+%{--        max-width: 1200px;--}%
+%{--        margin: 24px auto 40px;--}%
+%{--        padding: 0 16px;--}%
+%{--    }--}%
 
-    /* ===== HERO ===== */
-    .params-hero {
-        display: flex;
-        align-items: center;
-        gap: 16px;
-        margin-bottom: 22px;
-    }
+%{--    /* ===== HERO ===== */--}%
+%{--    .params-hero {--}%
+%{--        display: flex;--}%
+%{--        align-items: center;--}%
+%{--        gap: 16px;--}%
+%{--        margin-bottom: 22px;--}%
+%{--    }--}%
 
-    .params-hero .hero-icon {
-        width: 52px;
-        height: 52px;
-        border-radius: 14px;
-        background: var(--brand-gradient);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #fff;
-        box-shadow: 0 8px 20px rgba(0, 72, 90, 0.28);
-        flex-shrink: 0;
-    }
+%{--    .params-hero .hero-icon {--}%
+%{--        width: 52px;--}%
+%{--        height: 52px;--}%
+%{--        border-radius: 14px;--}%
+%{--        background: var(--brand-gradient);--}%
+%{--        display: flex;--}%
+%{--        align-items: center;--}%
+%{--        justify-content: center;--}%
+%{--        color: #fff;--}%
+%{--        box-shadow: 0 8px 20px rgba(0, 72, 90, 0.28);--}%
+%{--        flex-shrink: 0;--}%
+%{--    }--}%
 
-    .params-hero .hero-icon i {
-        font-size: 26px;
-        line-height: 1;
-    }
+%{--    .params-hero .hero-icon i {--}%
+%{--        font-size: 26px;--}%
+%{--        line-height: 1;--}%
+%{--    }--}%
 
-    .params-hero h1 {
-        margin: 0;
-        font-size: clamp(20px, 2.4vw, 26px);
-        font-weight: 800;
-        letter-spacing: -0.02em;
-        background: var(--brand-gradient);
-        -webkit-background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
-    }
+%{--    .params-hero h1 {--}%
+%{--        margin: 0;--}%
+%{--        font-size: clamp(20px, 2.4vw, 26px);--}%
+%{--        font-weight: 800;--}%
+%{--        letter-spacing: -0.02em;--}%
+%{--        background: var(--brand-gradient);--}%
+%{--        -webkit-background-clip: text;--}%
+%{--        background-clip: text;--}%
+%{--        -webkit-text-fill-color: transparent;--}%
+%{--    }--}%
 
-    .params-hero p {
-        margin: 2px 0 0;
-        font-size: 13px;
-        color: var(--text-secondary);
-        font-weight: 500;
-    }
+%{--    .params-hero p {--}%
+%{--        margin: 2px 0 0;--}%
+%{--        font-size: 13px;--}%
+%{--        color: var(--text-secondary);--}%
+%{--        font-weight: 500;--}%
+%{--    }--}%
 
-    /* ===== TABS ===== */
-    .params-tabs {
-        display: flex;
-        gap: 8px;
-        flex-wrap: wrap;
-        margin-bottom: 20px;
-        padding: 6px;
-        background: #ffffff;
-        border-radius: 999px;
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
-        border: 1px solid var(--border-soft);
-        width: fit-content;
-        max-width: 100%;
-        list-style: none;
-    }
+%{--    /* ===== TABS ===== */--}%
+%{--    .params-tabs {--}%
+%{--        display: flex;--}%
+%{--        gap: 8px;--}%
+%{--        flex-wrap: wrap;--}%
+%{--        margin-bottom: 20px;--}%
+%{--        padding: 6px;--}%
+%{--        background: #ffffff;--}%
+%{--        border-radius: 999px;--}%
+%{--        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);--}%
+%{--        border: 1px solid var(--border-soft);--}%
+%{--        width: fit-content;--}%
+%{--        max-width: 100%;--}%
+%{--        list-style: none;--}%
+%{--    }--}%
 
-    .params-tabs .nav-item {
-        list-style: none;
-    }
+%{--    .params-tabs .nav-item {--}%
+%{--        list-style: none;--}%
+%{--    }--}%
 
-    .params-tabs .nav-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 10px 18px;
-        font-size: 13.5px;
-        font-weight: 600;
-        color: var(--text-secondary);
-        text-decoration: none;
-        border-radius: 999px;
-        transition: var(--transition);
-        white-space: nowrap;
-        border: none;
-        background: transparent;
-    }
+%{--    .params-tabs .nav-link {--}%
+%{--        display: inline-flex;--}%
+%{--        align-items: center;--}%
+%{--        gap: 8px;--}%
+%{--        padding: 10px 18px;--}%
+%{--        font-size: 13.5px;--}%
+%{--        font-weight: 600;--}%
+%{--        color: var(--text-secondary);--}%
+%{--        text-decoration: none;--}%
+%{--        border-radius: 999px;--}%
+%{--        transition: var(--transition);--}%
+%{--        white-space: nowrap;--}%
+%{--        border: none;--}%
+%{--        background: transparent;--}%
+%{--    }--}%
 
-    .params-tabs .nav-link i {
-        font-size: 15px;
-        line-height: 1;
-    }
+%{--    .params-tabs .nav-link i {--}%
+%{--        font-size: 15px;--}%
+%{--        line-height: 1;--}%
+%{--    }--}%
 
-    .params-tabs .nav-link:hover {
-        color: var(--brand-primary);
-        background: rgba(0, 163, 163, 0.08);
-    }
+%{--    .params-tabs .nav-link:hover {--}%
+%{--        color: var(--brand-primary);--}%
+%{--        background: rgba(0, 163, 163, 0.08);--}%
+%{--    }--}%
 
-    .params-tabs .nav-link.active {
-        background: var(--brand-gradient) !important;
-        color: #fff !important;
-        box-shadow: 0 6px 16px rgba(0, 72, 90, 0.30);
-    }
+%{--    .params-tabs .nav-link.active {--}%
+%{--        background: var(--brand-gradient) !important;--}%
+%{--        color: #fff !important;--}%
+%{--        box-shadow: 0 6px 16px rgba(0, 72, 90, 0.30);--}%
+%{--    }--}%
 
-    /* ===== PANEL DE SECCIÓN ===== */
-    .params-panel {
-        background: var(--card-bg);
-        border-radius: var(--radius-lg);
-        box-shadow: 0 8px 24px rgba(0, 72, 90, 0.08);
-        border: 1px solid var(--border-soft);
-        overflow: hidden;
-        position: relative;
-    }
+%{--    /* ===== PANEL DE SECCIÓN ===== */--}%
+%{--    .params-panel {--}%
+%{--        background: var(--card-bg);--}%
+%{--        border-radius: var(--radius-lg);--}%
+%{--        box-shadow: 0 8px 24px rgba(0, 72, 90, 0.08);--}%
+%{--        border: 1px solid var(--border-soft);--}%
+%{--        overflow: hidden;--}%
+%{--        position: relative;--}%
+%{--    }--}%
 
-    .params-panel::before {
-        content: "";
-        position: absolute;
-        top: 0; left: 0; right: 0;
-        height: 5px;
-        background: var(--brand-gradient);
-    }
+%{--    .params-panel::before {--}%
+%{--        content: "";--}%
+%{--        position: absolute;--}%
+%{--        top: 0; left: 0; right: 0;--}%
+%{--        height: 5px;--}%
+%{--        background: var(--brand-gradient);--}%
+%{--    }--}%
 
-    .params-panel-header {
-        padding: 20px 24px 14px;
-        border-bottom: 1px solid var(--border-soft);
-        display: flex;
-        align-items: center;
-        gap: 10px;
-    }
+%{--    .params-panel-header {--}%
+%{--        padding: 20px 24px 14px;--}%
+%{--        border-bottom: 1px solid var(--border-soft);--}%
+%{--        display: flex;--}%
+%{--        align-items: center;--}%
+%{--        gap: 10px;--}%
+%{--    }--}%
 
-    .params-panel-header h3 {
-        margin: 0;
-        font-size: 15px;
-        font-weight: 700;
-        letter-spacing: 0.02em;
-        color: var(--brand-primary);
-    }
+%{--    .params-panel-header h3 {--}%
+%{--        margin: 0;--}%
+%{--        font-size: 15px;--}%
+%{--        font-weight: 700;--}%
+%{--        letter-spacing: 0.02em;--}%
+%{--        color: var(--brand-primary);--}%
+%{--    }--}%
 
-    .params-panel-header .dot {
-        width: 8px; height: 8px;
-        border-radius: 50%;
-        background: var(--brand-accent);
-        box-shadow: 0 0 0 4px rgba(0, 163, 163, 0.15);
-    }
+%{--    .params-panel-header .dot {--}%
+%{--        width: 8px; height: 8px;--}%
+%{--        border-radius: 50%;--}%
+%{--        background: var(--brand-accent);--}%
+%{--        box-shadow: 0 0 0 4px rgba(0, 163, 163, 0.15);--}%
+%{--    }--}%
 
-    /* ===== GRID DE ACCIONES ===== */
-    .params-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-        gap: 14px;
-        padding: 20px 24px 24px;
-    }
+%{--    /* ===== GRID DE ACCIONES ===== */--}%
+%{--    .params-grid {--}%
+%{--        display: grid;--}%
+%{--        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));--}%
+%{--        gap: 14px;--}%
+%{--        padding: 20px 24px 24px;--}%
+%{--    }--}%
 
-    .param-card {
-        display: flex;
-        align-items: flex-start;
-        gap: 12px;
-        padding: 14px;
-        border-radius: var(--radius-md);
-        background: #f9fbfc;
-        border: 1px solid var(--border-soft);
-        text-decoration: none;
-        color: inherit;
-        transition: var(--transition);
-        position: relative;
-        overflow: hidden;
-    }
+%{--    .param-card {--}%
+%{--        display: flex;--}%
+%{--        align-items: flex-start;--}%
+%{--        gap: 12px;--}%
+%{--        padding: 14px;--}%
+%{--        border-radius: var(--radius-md);--}%
+%{--        background: #f9fbfc;--}%
+%{--        border: 1px solid var(--border-soft);--}%
+%{--        text-decoration: none;--}%
+%{--        color: inherit;--}%
+%{--        transition: var(--transition);--}%
+%{--        position: relative;--}%
+%{--        overflow: hidden;--}%
+%{--    }--}%
 
-    .param-card::after {
-        content: "";
-        position: absolute;
-        top: 0; left: 0; bottom: 0;
-        width: 3px;
-        background: var(--brand-gradient);
-        transform: scaleY(0);
-        transform-origin: top;
-        transition: transform 0.25s ease;
-    }
+%{--    .param-card::after {--}%
+%{--        content: "";--}%
+%{--        position: absolute;--}%
+%{--        top: 0; left: 0; bottom: 0;--}%
+%{--        width: 3px;--}%
+%{--        background: var(--brand-gradient);--}%
+%{--        transform: scaleY(0);--}%
+%{--        transform-origin: top;--}%
+%{--        transition: transform 0.25s ease;--}%
+%{--    }--}%
 
-    .param-card:hover,
-    .param-card:focus-visible {
-        background: #ffffff;
-        border-color: rgba(0, 163, 163, 0.35);
-        box-shadow: 0 10px 26px rgba(0, 72, 90, 0.12);
-        transform: translateY(-2px);
-        outline: none;
-        text-decoration: none;
-    }
+%{--    .param-card:hover,--}%
+%{--    .param-card:focus-visible {--}%
+%{--        background: #ffffff;--}%
+%{--        border-color: rgba(0, 163, 163, 0.35);--}%
+%{--        box-shadow: 0 10px 26px rgba(0, 72, 90, 0.12);--}%
+%{--        transform: translateY(-2px);--}%
+%{--        outline: none;--}%
+%{--        text-decoration: none;--}%
+%{--    }--}%
 
-    .param-card:hover::after,
-    .param-card:focus-visible::after {
-        transform: scaleY(1);
-    }
+%{--    .param-card:hover::after,--}%
+%{--    .param-card:focus-visible::after {--}%
+%{--        transform: scaleY(1);--}%
+%{--    }--}%
 
-    .param-card .icon-box {
-        width: 42px;
-        height: 42px;
-        border-radius: 10px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #fff;
-        flex-shrink: 0;
-        transition: var(--transition);
-        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
-    }
+%{--    .param-card .icon-box {--}%
+%{--        width: 42px;--}%
+%{--        height: 42px;--}%
+%{--        border-radius: 10px;--}%
+%{--        display: flex;--}%
+%{--        align-items: center;--}%
+%{--        justify-content: center;--}%
+%{--        color: #fff;--}%
+%{--        flex-shrink: 0;--}%
+%{--        transition: var(--transition);--}%
+%{--        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);--}%
+%{--    }--}%
 
-    .param-card:hover .icon-box {
-        transform: scale(1.06) rotate(-3deg);
-    }
+%{--    .param-card:hover .icon-box {--}%
+%{--        transform: scale(1.06) rotate(-3deg);--}%
+%{--    }--}%
 
-    .param-card .icon-box i {
-        font-size: 20px;
-        line-height: 1;
-    }
+%{--    .param-card .icon-box i {--}%
+%{--        font-size: 20px;--}%
+%{--        line-height: 1;--}%
+%{--    }--}%
 
-    /* Colores por sección */
-    .icon-blue  { background: linear-gradient(135deg, #00485a, #00a3a3); }
-    .icon-green { background: linear-gradient(135deg, #2e7d5b, #5fb87a); }
-    .icon-amber { background: linear-gradient(135deg, #b5750a, #e0a943); }
-    .icon-red   { background: linear-gradient(135deg, #a23a3a, #d96a6a); }
+%{--    /* Colores por sección */--}%
+%{--    .icon-blue  { background: linear-gradient(135deg, #00485a, #00a3a3); }--}%
+%{--    .icon-green { background: linear-gradient(135deg, #2e7d5b, #5fb87a); }--}%
+%{--    .icon-amber { background: linear-gradient(135deg, #b5750a, #e0a943); }--}%
+%{--    .icon-red   { background: linear-gradient(135deg, #a23a3a, #d96a6a); }--}%
 
-    .param-card .content {
-        flex: 1;
-        min-width: 0;
-    }
+%{--    .param-card .content {--}%
+%{--        flex: 1;--}%
+%{--        min-width: 0;--}%
+%{--    }--}%
 
-    .param-card .title {
-        font-size: 13.5px;
-        font-weight: 700;
-        color: var(--brand-primary);
-        margin: 0 0 4px;
-        line-height: 1.3;
-    }
+%{--    .param-card .title {--}%
+%{--        font-size: 13.5px;--}%
+%{--        font-weight: 700;--}%
+%{--        color: var(--brand-primary);--}%
+%{--        margin: 0 0 4px;--}%
+%{--        line-height: 1.3;--}%
+%{--    }--}%
 
-    .param-card .desc {
-        font-size: 12.5px;
-        line-height: 1.45;
-        color: var(--text-secondary);
-        margin: 0;
-    }
+%{--    .param-card .desc {--}%
+%{--        font-size: 12.5px;--}%
+%{--        line-height: 1.45;--}%
+%{--        color: var(--text-secondary);--}%
+%{--        margin: 0;--}%
+%{--    }--}%
 
-    /* Asegura que los paneles activos se muestren */
-    .tab-content > .tab-pane { display: none; }
-    .tab-content > .tab-pane.active { display: block; }
+%{--    /* Asegura que los paneles activos se muestren */--}%
+%{--    .tab-content > .tab-pane { display: none; }--}%
+%{--    .tab-content > .tab-pane.active { display: block; }--}%
 
-    /* ===== RESPONSIVE ===== */
-    @media (max-width: 768px) {
-        .params-tabs {
-            width: 100%;
-            justify-content: flex-start;
-            overflow-x: auto;
-            border-radius: 14px;
-            scrollbar-width: none;
-        }
-        .params-tabs::-webkit-scrollbar { display: none; }
-        .params-tabs .nav-link { font-size: 13px; padding: 9px 14px; }
-        .params-grid { grid-template-columns: 1fr; padding: 16px; }
-        .params-panel-header { padding: 16px 16px 12px; }
-    }
+%{--    /* ===== RESPONSIVE ===== */--}%
+%{--    @media (max-width: 768px) {--}%
+%{--        .params-tabs {--}%
+%{--            width: 100%;--}%
+%{--            justify-content: flex-start;--}%
+%{--            overflow-x: auto;--}%
+%{--            border-radius: 14px;--}%
+%{--            scrollbar-width: none;--}%
+%{--        }--}%
+%{--        .params-tabs::-webkit-scrollbar { display: none; }--}%
+%{--        .params-tabs .nav-link { font-size: 13px; padding: 9px 14px; }--}%
+%{--        .params-grid { grid-template-columns: 1fr; padding: 16px; }--}%
+%{--        .params-panel-header { padding: 16px 16px 12px; }--}%
+%{--    }--}%
 
-    @media (prefers-reduced-motion: reduce) {
-        * { transition: none !important; animation: none !important; }
-    }
-    </style>
+%{--    @media (prefers-reduced-motion: reduce) {--}%
+%{--        * { transition: none !important; animation: none !important; }--}%
+%{--    }--}%
+%{--    </style>--}%
 </head>
 
 <body>
 
-<div class="params-page">
+<div class="tedein-page">
 
     <%-- ===== HERO ===== --%>
-    <div class="params-hero">
+    <div class="tedein-hero">
         <div class="hero-icon" aria-hidden="true">
             <i class="bi bi-gear"></i>
         </div>
@@ -314,7 +314,7 @@
     </div>
 
     <%-- ===== TABS (Bootstrap 5) ===== --%>
-    <ul class="nav nav-pills params-tabs" role="tablist">
+    <ul class="nav nav-pills tedein-tabs" role="tablist">
         <li class="nav-item" role="presentation">
             <a href="#generales" class="nav-link active" data-bs-toggle="tab"
                data-bs-target="#generales" role="tab"
@@ -349,14 +349,14 @@
 
         <%-- ============ GENERALES ============ --%>
         <div class="tab-pane fade show active" id="generales" role="tabpanel">
-            <div class="params-panel">
-                <div class="params-panel-header">
+            <div class="tedein-panel">
+                <div class="tedein-panel-header">
                     <span class="dot"></span>
                     <h3>Parámetros generales del Sistema</h3>
                 </div>
-                <div class="params-grid">
+                <div class="tedein-grid">
 
-                    <a href="#" class="param-card" id="btnAutentificacion"
+                    <a href="#" class="tedein-card" id="btnAutentificacion"
                        title="Activar/Desactivar el servicio de autentificación">
                         <span class="icon-box icon-blue" aria-hidden="true">
                             <i class="bi bi-shield-check"></i>
@@ -367,7 +367,7 @@
                         </div>
                     </a>
 
-                    <g:link class="param-card" controller="administracion" action="list">
+                    <g:link class="tedein-card" controller="administracion" action="list">
                         <span class="icon-box icon-blue" aria-hidden="true">
                             <i class="bi bi-building"></i>
                         </span>
@@ -377,7 +377,7 @@
                         </div>
                     </g:link>
 
-                    <g:link class="param-card" controller="canton" action="arbol">
+                    <g:link class="tedein-card" controller="canton" action="arbol">
                         <span class="icon-box icon-blue" aria-hidden="true">
                             <i class="bi bi-globe-americas"></i>
                         </span>
@@ -387,7 +387,7 @@
                         </div>
                     </g:link>
 
-                    <g:link class="param-card" controller="tipoItem" action="list">
+                    <g:link class="tedein-card" controller="tipoItem" action="list">
                         <span class="icon-box icon-blue" aria-hidden="true">
                             <i class="bi bi-box-seam"></i>
                         </span>
@@ -397,7 +397,7 @@
                         </div>
                     </g:link>
 
-                    <g:link class="param-card" controller="unidad" action="list">
+                    <g:link class="tedein-card" controller="unidad" action="list">
                         <span class="icon-box icon-blue" aria-hidden="true">
                             <i class="bi bi-folder"></i>
                         </span>
@@ -407,7 +407,7 @@
                         </div>
                     </g:link>
 
-                    <g:link class="param-card" controller="grupo" action="list">
+                    <g:link class="tedein-card" controller="grupo" action="list">
                         <span class="icon-box icon-blue" aria-hidden="true">
                             <i class="bi bi-grid-3x3-gap"></i>
                         </span>
@@ -417,7 +417,7 @@
                         </div>
                     </g:link>
 
-                    <g:link class="param-card" controller="transporte" action="list">
+                    <g:link class="tedein-card" controller="transporte" action="list">
                         <span class="icon-box icon-blue" aria-hidden="true">
                             <i class="bi bi-truck"></i>
                         </span>
@@ -427,7 +427,7 @@
                         </div>
                     </g:link>
 
-                    <g:link class="param-card" controller="direccion" action="list">
+                    <g:link class="tedein-card" controller="direccion" action="list">
                         <span class="icon-box icon-blue" aria-hidden="true">
                             <i class="bi bi-geo-alt"></i>
                         </span>
@@ -437,7 +437,7 @@
                         </div>
                     </g:link>
 
-                    <g:link class="param-card" controller="departamento" action="list">
+                    <g:link class="tedein-card" controller="departamento" action="list">
                         <span class="icon-box icon-blue" aria-hidden="true">
                             <i class="bi bi-people"></i>
                         </span>
@@ -447,7 +447,7 @@
                         </div>
                     </g:link>
 
-                    <g:link class="param-card" controller="funcion" action="list">
+                    <g:link class="tedein-card" controller="funcion" action="list">
                         <span class="icon-box icon-blue" aria-hidden="true">
                             <i class="bi bi-person"></i>
                         </span>
@@ -457,7 +457,7 @@
                         </div>
                     </g:link>
 
-                    <g:link class="param-card" controller="tipoTramite" action="list">
+                    <g:link class="tedein-card" controller="tipoTramite" action="list">
                         <span class="icon-box icon-blue" aria-hidden="true">
                             <i class="bi bi-file-earmark-text"></i>
                         </span>
@@ -467,7 +467,7 @@
                         </div>
                     </g:link>
 
-                    <g:link class="param-card" controller="rolTramite" action="list">
+                    <g:link class="tedein-card" controller="rolTramite" action="list">
                         <span class="icon-box icon-blue" aria-hidden="true">
                             <i class="bi bi-credit-card"></i>
                         </span>
@@ -477,7 +477,7 @@
                         </div>
                     </g:link>
 
-                    <g:link class="param-card" controller="diaLaborable" action="calendario">
+                    <g:link class="tedein-card" controller="diaLaborable" action="calendario">
                         <span class="icon-box icon-blue" aria-hidden="true">
                             <i class="bi bi-calendar3"></i>
                         </span>
@@ -487,7 +487,7 @@
                         </div>
                     </g:link>
 
-                    <a href="#" class="param-card" id="btnCambiarIva" title="Cambiar IVA">
+                    <a href="#" class="tedein-card" id="btnCambiarIva" title="Cambiar IVA">
                         <span class="icon-box icon-blue" aria-hidden="true">
                             <i class="bi bi-percent"></i>
                         </span>
@@ -497,7 +497,7 @@
                         </div>
                     </a>
 
-                    <g:link class="param-card" controller="fabricante" action="list">
+                    <g:link class="tedein-card" controller="fabricante" action="list">
                         <span class="icon-box icon-blue" aria-hidden="true">
                             <i class="bi bi-building-gear"></i>
                         </span>
@@ -513,14 +513,14 @@
 
         <%-- ============ OBRAS ============ --%>
         <div class="tab-pane" id="obras" role="tabpanel">
-            <div class="params-panel">
-                <div class="params-panel-header">
+            <div class="tedein-panel">
+                <div class="tedein-panel-header">
                     <span class="dot"></span>
                     <h3>Parámetros de obras</h3>
                 </div>
-                <div class="params-grid">
+                <div class="tedein-grid">
 
-                    <g:link class="param-card" controller="costo" action="arbol">
+                    <g:link class="tedein-card" controller="costo" action="arbol">
                         <span class="icon-box icon-green" aria-hidden="true">
                             <i class="bi bi-diagram-3"></i>
                         </span>
@@ -530,7 +530,7 @@
                         </div>
                     </g:link>
 
-                    <g:link class="param-card" controller="tipoObra" action="list">
+                    <g:link class="tedein-card" controller="tipoObra" action="list">
                         <span class="icon-box icon-green" aria-hidden="true">
                             <i class="bi bi-building"></i>
                         </span>
@@ -540,7 +540,7 @@
                         </div>
                     </g:link>
 
-                    <g:link class="param-card" controller="claseObra" action="list">
+                    <g:link class="tedein-card" controller="claseObra" action="list">
                         <span class="icon-box icon-green" aria-hidden="true">
                             <i class="bi bi-buildings"></i>
                         </span>
@@ -550,7 +550,7 @@
                         </div>
                     </g:link>
 
-                    <g:link class="param-card" controller="estadoObra" action="list">
+                    <g:link class="tedein-card" controller="estadoObra" action="list">
                         <span class="icon-box icon-green" aria-hidden="true">
                             <i class="bi bi-check2-circle"></i>
                         </span>
@@ -560,7 +560,7 @@
                         </div>
                     </g:link>
 
-                    <g:link class="param-card" controller="programacion" action="list">
+                    <g:link class="tedein-card" controller="programacion" action="list">
                         <span class="icon-box icon-green" aria-hidden="true">
                             <i class="bi bi-calendar-range"></i>
                         </span>
@@ -570,7 +570,7 @@
                         </div>
                     </g:link>
 
-                    <g:link class="param-card" controller="auxiliar" action="textosFijos">
+                    <g:link class="tedein-card" controller="auxiliar" action="textosFijos">
                         <span class="icon-box icon-green" aria-hidden="true">
                             <i class="bi bi-type"></i>
                         </span>
@@ -580,7 +580,7 @@
                         </div>
                     </g:link>
 
-                    <g:link class="param-card" controller="tipoFormulaPolinomica" action="list">
+                    <g:link class="tedein-card" controller="tipoFormulaPolinomica" action="list">
                         <span class="icon-box icon-green" aria-hidden="true">
                             <i class="bi bi-graph-up"></i>
                         </span>
@@ -590,7 +590,7 @@
                         </div>
                     </g:link>
 
-                    <g:link class="param-card" controller="inicio" action="variables">
+                    <g:link class="tedein-card" controller="inicio" action="variables">
                         <span class="icon-box icon-green" aria-hidden="true">
                             <i class="bi bi-bar-chart"></i>
                         </span>
@@ -600,7 +600,7 @@
                         </div>
                     </g:link>
 
-                    <g:link class="param-card" controller="anio" action="list">
+                    <g:link class="tedein-card" controller="anio" action="list">
                         <span class="icon-box icon-green" aria-hidden="true">
                             <i class="bi bi-calendar-plus"></i>
                         </span>
@@ -610,7 +610,7 @@
                         </div>
                     </g:link>
 
-                    <g:link class="param-card" controller="valoresAnuales" action="list">
+                    <g:link class="tedein-card" controller="valoresAnuales" action="list">
                         <span class="icon-box icon-green" aria-hidden="true">
                             <i class="bi bi-bar-chart-line"></i>
                         </span>
@@ -620,7 +620,7 @@
                         </div>
                     </g:link>
 
-                    <g:link class="param-card" controller="tipoLista" action="list">
+                    <g:link class="tedein-card" controller="tipoLista" action="list">
                         <span class="icon-box icon-green" aria-hidden="true">
                             <i class="bi bi-list-ul"></i>
                         </span>
@@ -630,7 +630,7 @@
                         </div>
                     </g:link>
 
-                    <g:link class="param-card" controller="numero" action="list">
+                    <g:link class="tedein-card" controller="numero" action="list">
                         <span class="icon-box icon-green" aria-hidden="true">
                             <i class="bi bi-123"></i>
                         </span>
@@ -646,14 +646,14 @@
 
         <%-- ============ CONTRATACIÓN ============ --%>
         <div class="tab-pane" id="contratacion" role="tabpanel">
-            <div class="params-panel">
-                <div class="params-panel-header">
+            <div class="tedein-panel">
+                <div class="tedein-panel-header">
                     <span class="dot"></span>
                     <h3>Parámetros de contratación</h3>
                 </div>
-                <div class="params-grid">
+                <div class="tedein-grid">
 
-                    <g:link class="param-card" controller="tipoContrato" action="list">
+                    <g:link class="tedein-card" controller="tipoContrato" action="list">
                         <span class="icon-box icon-amber" aria-hidden="true">
                             <i class="bi bi-file-earmark-text"></i>
                         </span>
@@ -663,7 +663,7 @@
                         </div>
                     </g:link>
 
-                    <g:link class="param-card" controller="tipoGarantia" action="list">
+                    <g:link class="tedein-card" controller="tipoGarantia" action="list">
                         <span class="icon-box icon-amber" aria-hidden="true">
                             <i class="bi bi-shield-check"></i>
                         </span>
@@ -673,7 +673,7 @@
                         </div>
                     </g:link>
 
-                    <g:link class="param-card" controller="tipoConcurso" action="list">
+                    <g:link class="tedein-card" controller="tipoConcurso" action="list">
                         <span class="icon-box icon-amber" aria-hidden="true">
                             <i class="bi bi-trophy"></i>
                         </span>
@@ -683,7 +683,7 @@
                         </div>
                     </g:link>
 
-                    <g:link class="param-card" controller="tipoDocumentoGarantia" action="list">
+                    <g:link class="tedein-card" controller="tipoDocumentoGarantia" action="list">
                         <span class="icon-box icon-amber" aria-hidden="true">
                             <i class="bi bi-file-earmark-lock"></i>
                         </span>
@@ -693,7 +693,7 @@
                         </div>
                     </g:link>
 
-                    <g:link class="param-card" controller="estadoGarantia" action="list">
+                    <g:link class="tedein-card" controller="estadoGarantia" action="list">
                         <span class="icon-box icon-amber" aria-hidden="true">
                             <i class="bi bi-clock-history"></i>
                         </span>
@@ -703,7 +703,7 @@
                         </div>
                     </g:link>
 
-                    <g:link class="param-card" controller="aseguradora" action="list">
+                    <g:link class="tedein-card" controller="aseguradora" action="list">
                         <span class="icon-box icon-amber" aria-hidden="true">
                             <i class="bi bi-bank"></i>
                         </span>
@@ -713,7 +713,7 @@
                         </div>
                     </g:link>
 
-                    <g:link class="param-card" controller="unidadIncop" action="list">
+                    <g:link class="tedein-card" controller="unidadIncop" action="list">
                         <span class="icon-box icon-amber" aria-hidden="true">
                             <i class="bi bi-rulers"></i>
                         </span>
@@ -723,7 +723,7 @@
                         </div>
                     </g:link>
 
-                    <g:link class="param-card" controller="tipoProcedimiento" action="list">
+                    <g:link class="tedein-card" controller="tipoProcedimiento" action="list">
                         <span class="icon-box icon-amber" aria-hidden="true">
                             <i class="bi bi-list-ol"></i>
                         </span>
@@ -733,7 +733,7 @@
                         </div>
                     </g:link>
 
-                    <g:link class="param-card" controller="tipoCompra" action="list">
+                    <g:link class="tedein-card" controller="tipoCompra" action="list">
                         <span class="icon-box icon-amber" aria-hidden="true">
                             <i class="bi bi-cart"></i>
                         </span>
@@ -743,7 +743,7 @@
                         </div>
                     </g:link>
 
-                    <g:link class="param-card" controller="fuenteFinanciamiento" action="list">
+                    <g:link class="tedein-card" controller="fuenteFinanciamiento" action="list">
                         <span class="icon-box icon-amber" aria-hidden="true">
                             <i class="bi bi-cash-coin"></i>
                         </span>
@@ -753,7 +753,7 @@
                         </div>
                     </g:link>
 
-                    <g:link class="param-card" controller="especialidadProveedor" action="list">
+                    <g:link class="tedein-card" controller="especialidadProveedor" action="list">
                         <span class="icon-box icon-amber" aria-hidden="true">
                             <i class="bi bi-person-badge"></i>
                         </span>
@@ -769,14 +769,14 @@
 
         <%-- ============ EJECUCIÓN ============ --%>
         <div class="tab-pane" id="ejecucion" role="tabpanel">
-            <div class="params-panel">
-                <div class="params-panel-header">
+            <div class="tedein-panel">
+                <div class="tedein-panel-header">
                     <span class="dot"></span>
                     <h3>Parámetros de ejecución</h3>
                 </div>
-                <div class="params-grid">
+                <div class="tedein-grid">
 
-                    <g:link class="param-card" controller="tipoMulta" action="list">
+                    <g:link class="tedein-card" controller="tipoMulta" action="list">
                         <span class="icon-box icon-red" aria-hidden="true">
                             <i class="bi bi-exclamation-triangle"></i>
                         </span>
@@ -786,7 +786,7 @@
                         </div>
                     </g:link>
 
-                    <g:link class="param-card" controller="tipoPlanilla" action="list">
+                    <g:link class="tedein-card" controller="tipoPlanilla" action="list">
                         <span class="icon-box icon-red" aria-hidden="true">
                             <i class="bi bi-file-earmark-spreadsheet"></i>
                         </span>
@@ -796,7 +796,7 @@
                         </div>
                     </g:link>
 
-                    <g:link class="param-card" controller="codigoComprasPublicas" action="list">
+                    <g:link class="tedein-card" controller="codigoComprasPublicas" action="list">
                         <span class="icon-box icon-red" aria-hidden="true">
                             <i class="bi bi-upc-scan"></i>
                         </span>

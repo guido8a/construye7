@@ -1,0 +1,858 @@
+/* ==========================================================================
+   TEDEIN UI · Sistema de diseño
+   Archivo único reutilizable para todas las pantallas del sistema.
+   Incluye: variables, layout de página, hero, panel, grid de tarjetas,
+   tabla, formularios, botones, badges, modales, tabs, estados vacíos
+   y utilidades responsive.
+   ========================================================================== */
+
+/* ==========================================================================
+   1. VARIABLES (Design tokens)
+   ========================================================================== */
+:root {
+    /* Marca */
+    --brand-primary: #00485a;
+    --brand-accent: #00a3a3;
+    --brand-gradient: linear-gradient(135deg, #003a4a 0%, #006b7a 100%);
+
+    /* Superficies */
+    --bg-page: #f4f7f9;
+    --bg-card: #ffffff;
+    --bg-soft: #f9fbfc;
+    --bg-hover: rgba(0, 163, 163, 0.05);
+
+    /* Texto */
+    --text-primary: #1a2b33;
+    --text-secondary: #5a6b73;
+    --text-muted: #a8b3ba;
+
+    /* Bordes */
+    --border-soft: #e3e9ee;
+    --border-input: #d5dde2;
+
+    /* Estados */
+    --color-success: #2e7d5b;
+    --color-success-light: #5fb87a;
+    --color-warning: #b5750a;
+    --color-warning-light: #e0a943;
+    --color-danger: #a23a3a;
+    --color-danger-light: #d96a6a;
+    --color-info: #006b7a;
+
+    /* Sombras */
+    --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 8px 24px rgba(0, 72, 90, 0.10);
+    --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.18);
+    --shadow-hover: 0 16px 40px rgba(0, 72, 90, 0.22);
+
+    /* Radios */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --radius-pill: 999px;
+
+    /* Transición */
+    --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/*!* Override condicional para SEP-C-GADPP *!*/
+/*<g:if test="${janus.Parametros.findByEmpresaLike('SEP-C-GADPP')}">*/
+/*                                                                 :root {*/
+/*                                                                     --brand-primary: #418073;*/
+/*                                                                     --brand-accent: #5fb8a5;*/
+/*                                                                     --brand-gradient: linear-gradient(135deg, #317063 0%, #5fb8a5 100%);*/
+/*                                                                     --shadow-md: 0 8px 24px rgba(49, 112, 99, 0.14);*/
+/*                                                                     --shadow-hover: 0 16px 40px rgba(49, 112, 99, 0.26);*/
+/*                                                                 }*/
+/*</g:if>*/
+
+      /* ==========================================================================
+         2. BASE
+         ========================================================================== */
+  body {
+      font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      margin: 0;
+  }
+
+/* ==========================================================================
+   3. LAYOUT DE PÁGINA
+   ========================================================================== */
+.tedein-page {
+    max-width: 1200px;
+    margin: 24px auto 40px;
+    padding: 0 16px;
+}
+
+/* ==========================================================================
+   4. HERO (cabecera de página)
+   ========================================================================== */
+.tedein-hero {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.tedein-hero .hero-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: var(--brand-gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(0, 72, 90, 0.28);
+    flex-shrink: 0;
+}
+
+.tedein-hero .hero-icon i {
+    font-size: 26px;
+    line-height: 1;
+}
+
+.tedein-hero h1 {
+    margin: 0;
+    font-size: clamp(20px, 2.4vw, 26px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: var(--brand-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.tedein-hero p {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   BARRA DE ACCIONES (toolbar de página)
+   ========================================================================== */
+.adm-actions,
+.tedein-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+/* ==========================================================================
+   5. PANEL (contenedor con cabecera)
+   ========================================================================== */
+.tedein-panel {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border-soft);
+    overflow: hidden;
+    position: relative;
+}
+
+.tedein-panel::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: var(--brand-gradient);
+}
+
+.tedein-panel-header {
+    padding: 20px 24px 14px;
+    border-bottom: 1px solid var(--border-soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.tedein-panel-header h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--brand-primary);
+}
+
+.tedein-panel-header .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--brand-accent);
+    box-shadow: 0 0 0 4px rgba(0, 163, 163, 0.15);
+}
+
+.tedein-panel-header .count-badge {
+    margin-left: auto;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--brand-primary);
+    background: rgba(0, 72, 90, 0.08);
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+}
+
+/* ==========================================================================
+   6. GRID DE TARJETAS (parametros, index, etc.)
+   ========================================================================== */
+.tedein-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+    padding: 20px 24px 24px;
+}
+
+.tedein-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px;
+    border-radius: var(--radius-md);
+    background: var(--bg-soft);
+    border: 1px solid var(--border-soft);
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.tedein-card::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    width: 3px;
+    background: var(--brand-gradient);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.25s ease;
+}
+
+.tedein-card:hover,
+.tedein-card:focus-visible {
+    background: #fff;
+    border-color: rgba(0, 163, 163, 0.35);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+    outline: none;
+    text-decoration: none;
+}
+
+.tedein-card:hover::after,
+.tedein-card:focus-visible::after {
+    transform: scaleY(1);
+}
+
+.tedein-card .icon-box {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    flex-shrink: 0;
+    transition: var(--transition);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+.tedein-card:hover .icon-box {
+    transform: scale(1.06) rotate(-3deg);
+}
+
+.tedein-card .icon-box i {
+    font-size: 20px;
+    line-height: 1;
+}
+
+.tedein-card .content { flex: 1; min-width: 0; }
+
+.tedein-card .title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--brand-primary);
+    margin: 0 0 4px;
+    line-height: 1.3;
+}
+
+.tedein-card .desc {
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+/* Colores de icon-box por sección */
+.icon-blue  { background: linear-gradient(135deg, #00485a, #00a3a3); }
+.icon-green { background: linear-gradient(135deg, #2e7d5b, #5fb87a); }
+.icon-amber { background: linear-gradient(135deg, #b5750a, #e0a943); }
+.icon-red   { background: linear-gradient(135deg, #a23a3a, #d96a6a); }
+
+/* ==========================================================================
+   7. TABS
+   ========================================================================== */
+.tedein-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    padding: 6px;
+    background: #fff;
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-soft);
+    width: fit-content;
+    max-width: 100%;
+    list-style: none;
+}
+
+.tedein-tabs .nav-item { list-style: none; }
+
+.tedein-tabs .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-decoration: none;
+    border-radius: var(--radius-pill);
+    transition: var(--transition);
+    white-space: nowrap;
+    border: none;
+    background: transparent;
+}
+
+.tedein-tabs .nav-link i { font-size: 15px; line-height: 1; }
+
+.tedein-tabs .nav-link:hover {
+    color: var(--brand-primary);
+    background: rgba(0, 163, 163, 0.08);
+}
+
+.tedein-tabs .nav-link.active {
+    background: var(--brand-gradient) !important;
+    color: #fff !important;
+    box-shadow: 0 6px 16px rgba(0, 72, 90, 0.30);
+}
+
+/* Paneles de tab */
+.tab-content > .tab-pane { display: none; }
+.tab-content > .tab-pane.active { display: block; }
+
+/* ==========================================================================
+   8. TABLA
+   ========================================================================== */
+.tedein-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+}
+
+.tedein-table thead th {
+    background: var(--bg-soft);
+    color: var(--brand-primary);
+    font-weight: 700;
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-soft);
+    white-space: nowrap;
+}
+
+.tedein-table tbody td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border-soft);
+    color: var(--text-primary);
+    vertical-align: middle;
+}
+
+.tedein-table tbody tr { transition: background 0.15s ease; }
+.tedein-table tbody tr:hover { background: var(--bg-hover); }
+.tedein-table tbody tr:last-child td { border-bottom: none; }
+
+.tedein-table .td-name { font-weight: 700; color: var(--brand-primary); }
+.tedein-table .td-desc { color: var(--text-secondary); max-width: 320px; }
+.tedein-table .td-date {
+    white-space: nowrap;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+}
+.tedein-table .td-actions { white-space: nowrap; text-align: right; }
+
+/* ==========================================================================
+   9. BOTONES
+   ========================================================================== */
+.btn-tedein {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    font-size: 13.5px;
+    font-weight: 600;
+    border-radius: 10px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    line-height: 1.2;
+}
+
+.btn-tedein i { font-size: 15px; line-height: 1; }
+
+/* Variantes */
+.btn-tedein.btn-back {
+    background: #eef3f5;
+    color: var(--brand-primary);
+    border: 1px solid var(--border-soft);
+}
+.btn-tedein.btn-back:hover {
+    background: var(--brand-primary);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 72, 90, 0.25);
+}
+
+.btn-tedein.btn-new {
+    background: var(--brand-gradient);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(0, 72, 90, 0.30);
+}
+.btn-tedein.btn-new:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(0, 72, 90, 0.40);
+}
+
+.btn-tedein.btn-soft {
+    background: var(--bg-soft);
+    color: var(--brand-primary);
+    border: 1px solid var(--border-soft);
+}
+.btn-tedein.btn-soft:hover {
+    background: var(--brand-primary);
+    color: #fff;
+}
+
+.btn-tedein.btn-danger-tedein {
+    background: linear-gradient(135deg, #a23a3a 0%, #d96a6a 100%);
+    color: #fff;
+}
+.btn-tedein.btn-danger-tedein:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(162, 58, 58, 0.35);
+}
+
+/* Botones de fila (iconos pequeños) */
+.btn-row-tedein {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    border: none;
+    cursor: pointer;
+    color: #fff;
+    margin-left: 4px;
+    transition: var(--transition);
+}
+
+.btn-row-tedein i { font-size: 14px; line-height: 1; }
+
+.btn-row-tedein.btn-show   { background: linear-gradient(135deg, #006b7a, #00a3a3); }
+.btn-row-tedein.btn-edit   { background: linear-gradient(135deg, #2e7d5b, #5fb87a); }
+.btn-row-tedein.btn-delete { background: linear-gradient(135deg, #a23a3a, #d96a6a); }
+
+.btn-row-tedein:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+}
+
+/* ==========================================================================
+   10. FORMULARIOS
+   ========================================================================== */
+.tedein-form { padding: 8px 4px 4px; }
+
+.tedein-form .form-group { margin-bottom: 18px; }
+
+.tedein-form .form-label-tedein {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--brand-primary);
+    margin-bottom: 6px;
+}
+
+.tedein-form .form-label-tedein i {
+    font-size: 14px;
+    line-height: 1;
+    color: var(--brand-accent);
+}
+
+.tedein-form .form-control-tedein {
+    border-radius: 10px;
+    border: 1px solid var(--border-input);
+    padding: 11px 14px;
+    font-size: 14px;
+    transition: var(--transition);
+    background: #fff;
+    box-shadow: none;
+}
+
+.tedein-form .form-control-tedein:focus {
+    border-color: var(--brand-accent);
+    box-shadow: 0 0 0 3px rgba(0, 163, 163, 0.18);
+    outline: none;
+}
+
+.tedein-form .form-control-tedein::placeholder {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.tedein-form .form-row-tedein {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.tedein-form .form-row-tedein .form-group { margin-bottom: 0; }
+
+/* Errores */
+.tedein-form .help-block {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    color: #c0392b;
+    font-weight: 600;
+}
+
+.tedein-form .form-group.error .form-control-tedein,
+.tedein-form .has-error .form-control-tedein {
+    border-color: #c0392b;
+    box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.12);
+}
+
+.tedein-form .form-group.error .form-label-tedein,
+.tedein-form .has-error .form-label-tedein {
+    color: #c0392b;
+}
+
+/* ==========================================================================
+   11. BADGES Y PILLS DE ESTADO
+   ========================================================================== */
+.tedein-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+}
+
+.tedein-pill i { font-size: 14px; line-height: 1; }
+
+.tedein-pill.is-on {
+    background: rgba(46, 125, 91, 0.12);
+    color: var(--color-success);
+    border: 1px solid rgba(46, 125, 91, 0.25);
+}
+
+.tedein-pill.is-off {
+    background: rgba(162, 58, 58, 0.10);
+    color: var(--color-danger);
+    border: 1px solid rgba(162, 58, 58, 0.22);
+}
+
+.tedein-pill.is-info {
+    background: rgba(0, 163, 163, 0.12);
+    color: var(--brand-primary);
+    border: 1px solid rgba(0, 163, 163, 0.25);
+}
+
+/* ==========================================================================
+   12. ESTADO VACÍO
+   ========================================================================== */
+.tedein-empty {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-secondary);
+}
+
+.tedein-empty i {
+    font-size: 40px;
+    color: var(--brand-accent);
+    opacity: 0.5;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.tedein-empty p { margin: 0; font-size: 14px; }
+
+/* ==========================================================================
+   13. MODALES (Bootbox y Bootstrap 5)
+   ========================================================================== */
+.tedein-modal .modal-content {
+    border: none;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+}
+
+.tedein-modal .modal-header {
+    background: var(--brand-gradient);
+    color: #fff;
+    border-bottom: none;
+    padding: 16px 22px;
+}
+
+.tedein-modal .modal-header .modal-title {
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.02em;
+}
+
+.tedein-modal .modal-header .bootbox-close-button,
+.tedein-modal .modal-header .btn-close {
+    color: #fff;
+    opacity: 0.85;
+    font-size: 22px;
+    line-height: 1;
+    filter: invert(1) brightness(2);
+}
+
+.tedein-modal .modal-body { padding: 22px; }
+
+.tedein-modal .modal-footer {
+    border-top: 1px solid var(--border-soft);
+    padding: 14px 22px;
+    gap: 8px;
+}
+
+.tedein-modal .modal-footer .btn {
+    border-radius: 10px;
+    font-weight: 600;
+    padding: 9px 20px;
+    border: none;
+    transition: var(--transition);
+}
+
+.tedein-modal .modal-footer .btn-primary {
+    background: #eef3f5;
+    color: var(--brand-primary);
+}
+.tedein-modal .modal-footer .btn-primary:hover {
+    background: var(--brand-primary);
+    color: #fff;
+}
+
+.tedein-modal .modal-footer .btn-success {
+    background: var(--brand-gradient);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(0, 72, 90, 0.30);
+}
+.tedein-modal .modal-footer .btn-success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(0, 72, 90, 0.40);
+}
+
+.tedein-modal .modal-footer .btn-danger {
+    background: linear-gradient(135deg, #a23a3a 0%, #d96a6a 100%);
+    color: #fff;
+}
+
+/* ==========================================================================
+   14. CONFIRMACIÓN DE AUTENTIFICACIÓN (modal específico)
+   ========================================================================== */
+.auth-confirm { padding: 6px 4px; }
+
+.auth-confirm-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.auth-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    flex-shrink: 0;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    transition: var(--transition);
+}
+
+.auth-icon i { font-size: 26px; line-height: 1; }
+
+.auth-icon.is-on {
+    background: linear-gradient(135deg, #2e7d5b, #5fb87a);
+    box-shadow: 0 8px 20px rgba(46, 125, 91, 0.35);
+}
+
+.auth-icon.is-off {
+    background: linear-gradient(135deg, #a23a3a, #d96a6a);
+    box-shadow: 0 8px 20px rgba(162, 58, 58, 0.35);
+}
+
+.auth-confirm-title h4 {
+    margin: 0 0 4px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--brand-primary);
+    letter-spacing: 0.02em;
+}
+
+.auth-confirm-title p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    line-height: 1.45;
+}
+
+.auth-confirm-title p strong { color: var(--brand-primary); }
+
+.auth-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-md);
+    flex-wrap: wrap;
+}
+
+.auth-status-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   15. SPINNER / LOADER
+   ========================================================================== */
+.tedein-loader {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 20px;
+}
+
+.tedein-loader .spinner-border {
+    width: 2.5rem;
+    height: 2.5rem;
+    color: var(--brand-accent);
+}
+
+/* ==========================================================================
+   16. UTILIDADES
+   ========================================================================== */
+.text-brand { color: var(--brand-primary) !important; }
+.text-accent { color: var(--brand-accent) !important; }
+.text-muted-tedein { color: var(--text-secondary) !important; }
+.bg-soft { background: var(--bg-soft) !important; }
+
+.fw-700 { font-weight: 700 !important; }
+.fw-800 { font-weight: 800 !important; }
+
+.gap-8 { gap: 8px; }
+.gap-12 { gap: 12px; }
+.gap-16 { gap: 16px; }
+
+.mt-16 { margin-top: 16px; }
+.mb-16 { margin-bottom: 16px; }
+
+/* ==========================================================================
+   17. RESPONSIVE
+   ========================================================================== */
+@media (max-width: 768px) {
+    .tedein-page { margin: 16px 10px; padding: 0; }
+
+    .tedein-hero { flex-direction: column; align-items: flex-start; gap: 10px; }
+
+    .tedein-tabs {
+        width: 100%;
+        justify-content: flex-start;
+        overflow-x: auto;
+        border-radius: 14px;
+        scrollbar-width: none;
+    }
+    .tedein-tabs::-webkit-scrollbar { display: none; }
+    .tedein-tabs .nav-link { font-size: 13px; padding: 9px 14px; }
+
+    .tedein-grid { grid-template-columns: 1fr; padding: 16px; }
+
+    .tedein-panel-header { padding: 16px; flex-wrap: wrap; }
+
+    /* Tabla responsive: cards */
+    .tedein-table thead { display: none; }
+    .tedein-table tbody tr {
+        display: block;
+        padding: 12px;
+        border-bottom: 1px solid var(--border-soft);
+    }
+    .tedein-table tbody td {
+        display: flex;
+        justify-content: space-between;
+        padding: 6px 0;
+        border: none;
+        text-align: right;
+    }
+    .tedein-table tbody td::before {
+        content: attr(data-label);
+        font-weight: 700;
+        color: var(--brand-primary);
+        font-size: 11.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        text-align: left;
+    }
+    .tedein-table .td-actions { justify-content: flex-end; }
+    .tedein-table .td-actions::before { content: ''; }
+}
+
+@media (max-width: 576px) {
+    .tedein-form .form-row-tedein { grid-template-columns: 1fr; }
+    .tedein-form .form-row-tedein .form-group { margin-bottom: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+}
+
+/* ==========================================================================
+   18. ANIMACIONES
+   ========================================================================== */
+@keyframes tedein-spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+.bi-spin {
+    display: inline-block;
+    animation: tedein-spin 1.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bi-spin { animation: none; }
+}
