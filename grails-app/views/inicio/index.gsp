@@ -46,7 +46,7 @@
     .hero {
         text-align: center;
         padding: 40px 16px 8px;
-        margin-top: 0;   /* ← antes era 60px */
+        margin-top: 0;
     }
 
     .hero h1 {
@@ -80,7 +80,6 @@
         overflow: hidden;
     }
 
-    /* Patrón decorativo sutil */
     .dashboard::before {
         content: "";
         position: absolute;
@@ -171,14 +170,9 @@
         transform: scale(1.08) rotate(-3deg);
     }
 
-    .card-icon svg {
-        width: 30px;
-        height: 30px;
-        stroke: currentColor;
-        fill: none;
-        stroke-width: 1.9;
-        stroke-linecap: round;
-        stroke-linejoin: round;
+    .card-icon i {
+        font-size: 30px;
+        line-height: 1;
     }
 
     /* Título de tarjeta */
@@ -298,7 +292,7 @@
         <div class="card disabled" aria-disabled="true">
     </g:else>
     <div class="card-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M3 3h18v18H3z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+        <i class="bi bi-calculator"></i>
     </div>
     <div class="card-content">
         <h2 class="card-title">Precios y APU</h2>
@@ -320,7 +314,7 @@
             <div class="card disabled" aria-disabled="true">
         </g:else>
             <div class="card-icon" aria-hidden="true">
-    <svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
+    <i class="bi bi-building"></i>
 </div>
     <div class="card-content">
         <h2 class="card-title">Obras</h2>
@@ -342,7 +336,7 @@
             <div class="card disabled" aria-disabled="true">
         </g:else>
             <div class="card-icon" aria-hidden="true">
-    <svg viewBox="0 0 24 24"><path d="M6 2h12l1 5H5l1-5zM5 7v13h14V7M9 11h6M9 15h6"/></svg>
+    <i class="bi bi-cart"></i>
 </div>
     <div class="card-content">
         <h2 class="card-title">Compras Públicas</h2>
@@ -364,7 +358,7 @@
             <div class="card disabled" aria-disabled="true">
         </g:else>
             <div class="card-icon" aria-hidden="true">
-    <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 9l2 2-2 2M13 13h4"/></svg>
+    <i class="bi bi-clipboard-check"></i>
 </div>
     <div class="card-content">
         <h2 class="card-title">Ejecución</h2>
@@ -387,7 +381,7 @@
             <div class="card disabled" aria-disabled="true">
         </g:else>
             <div class="card-icon" aria-hidden="true">
-    <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+    <i class="bi bi-bar-chart-line"></i>
 </div>
     <div class="card-content">
         <h2 class="card-title">Reportes</h2>
@@ -403,7 +397,7 @@
 <%-- ===== MANUALES (siempre visible) ===== --%>
     <div class="card">
         <div class="card-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <i class="bi bi-book"></i>
         </div>
         <div class="card-content">
             <h2 class="card-title">Manuales del sistema</h2>
