@@ -813,3 +813,58 @@
     </div>
 </div>
 
+<script type="text/javascript" >
+
+    $("#btnAutentificacion").click(function () {
+        $.ajax({
+            type    : "POST",
+            url: "${createLink(action:'verificarServicio_ajax')}",
+            success : function (msg) {
+                var b = bootbox.dialog({
+                    id      : "dlgVS",
+                    title   : "Alerta",
+                    message : msg,
+                    buttons : {
+                        cancelar : {
+                            label     : "Cancelar",
+                            className : "btn-primary",
+                            callback  : function () {
+                            }
+                        },
+                        guardar  : {
+                            id        : "btnSave",
+                            label     : "<i class='bi bi-check-square'></i> Aceptar",
+                            className : "btn-success",
+                            callback  : function () {
+                                return activarServicio();
+                            } //callback
+                        } //guardar
+                    } //buttons
+                }); //dialog
+            } //success
+        }); //ajax
+    });
+
+    function activarServicio(){
+        var dialog = cargarLoader("Guardando...");
+        $.ajax({
+            type    : "POST",
+            url: "${createLink(action:'guardarServicio_ajax')}",
+            data    : {},
+            success : function (msg) {
+                cerrarLoader(dialog)
+                var parts = msg.split("_");
+                if(parts[0] === 'ok'){
+                    resultado(parts[1], "success");
+                }else{
+                    resultado(parts[1], "error");
+                    return false;
+                }
+            }
+        });
+    }
+
+</script>
+
+
+

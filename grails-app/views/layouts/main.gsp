@@ -121,27 +121,6 @@
     .bi-4x { font-size: 4em; }
     .bi-5x { font-size: 5em; }
 
-    /* Animación spin para Bootstrap Icons */
-    .bi-spin {
-        display: inline-block;
-        animation: bi-spin 1.5s linear infinite;
-    }
-
-    @keyframes bi-spin {
-        from { transform: rotate(0deg); }
-        to   { transform: rotate(360deg); }
-    }
-
-    /* Variante más rápida (como fa-spin de FA) */
-    .bi-spin-fast {
-        display: inline-block;
-        animation: bi-spin 1s linear infinite;
-    }
-
-    /* Respeta prefers-reduced-motion */
-    @media (prefers-reduced-motion: reduce) {
-        .bi-spin, .bi-spin-fast { animation: none; }
-    }
     </style>
 </head>
 
