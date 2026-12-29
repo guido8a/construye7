@@ -22,7 +22,7 @@ if (typeof jQuery !== 'undefined') {
 function cargarLoader(texto){
     var cl = bootbox.dialog({
         id: 'loader',
-        message: '<p class="text-center mb-0" style="font-size: 14px"><i class="fa fa-3x fa-spin fa-cog"></i>' + texto + '</p>',
+        message: '<p class="text-center mb-0" style="font-size: 14px"><i class="bi bi-gear bi-spin" style="font-size: 3em;"></i>' + texto + '</p>',
         closeButton: false
     });
     return cl
@@ -43,22 +43,22 @@ function cerrarLoader($loader) {
 function resultado(texto, tipo) {
     let icono, color;
     if (tipo === 'success') {
-        icono = 'fa-check-circle';
+        icono = 'bi-check-circle-fill';
         color = 'text-success';
     } else if (tipo === 'error') {
-        icono = 'fa-times-circle';
+        icono = 'bi-x-circle-fill';
         color = 'text-danger';
     } else if (tipo === 'warning') {
-        icono = 'fa-exclamation-triangle';
+        icono = 'bi-exclamation-triangle-fill';
         color = 'text-warning';
     } else {
-        icono = 'fa-cog fa-spin';   // spinner por defecto
+        icono = 'bi-gear bi-spin';   // spinner por defecto
         color = 'text-primary';
     }
 
     var dr = bootbox.dialog({
         message: '<p class="text-center mb-0" style="font-size: 14px">' +
-            '<i class="fa fa-3x ' + icono + ' ' + color + '"></i><br>' +
+            '<i class="bi ' + icono + ' ' + color + '" style="font-size: 3em;" ></i><br>' +
             texto +
             '</p>',
     });
@@ -74,3 +74,4 @@ function validarSoloNumeros(ev) {
     if (['Backspace', 'Delete', 'Tab', 'ArrowLeft', 'ArrowRight', 'Enter'].includes(ev.key)) return true;
     return false;
 }
+

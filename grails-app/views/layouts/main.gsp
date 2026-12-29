@@ -112,10 +112,40 @@
             padding: 12px;
         }
     }
+
+    /*PARA ICONOS*/
+    /* Tamaños tipo Font Awesome */
+    .bi-1x { font-size: 1em; }
+    .bi-2x { font-size: 2em; }
+    .bi-3x { font-size: 3em; }
+    .bi-4x { font-size: 4em; }
+    .bi-5x { font-size: 5em; }
+
+    /* Animación spin para Bootstrap Icons */
+    .bi-spin {
+        display: inline-block;
+        animation: bi-spin 1.5s linear infinite;
+    }
+
+    @keyframes bi-spin {
+        from { transform: rotate(0deg); }
+        to   { transform: rotate(360deg); }
+    }
+
+    /* Variante más rápida (como fa-spin de FA) */
+    .bi-spin-fast {
+        display: inline-block;
+        animation: bi-spin 1s linear infinite;
+    }
+
+    /* Respeta prefers-reduced-motion */
+    @media (prefers-reduced-motion: reduce) {
+        .bi-spin, .bi-spin-fast { animation: none; }
+    }
     </style>
 </head>
 
-<body style="background-color: #d8d8df">
+<body>
 
 <mn:menu title="${g.layoutTitle(default: 'G7')}"/>
 
@@ -132,11 +162,11 @@
     </div>
 </div>
 
-<style>
-.modal-body {
-    background-color: #e8e8e8;
-}
-</style>
+%{--<style>--}%
+%{--.modal-body {--}%
+%{--    background-color: #e8e8e8;--}%
+%{--}--}%
+%{--</style>--}%
 
 <asset:javascript src="bootstrap.bundle.min.js"/>
 <asset:javascript src="application.js"/>
