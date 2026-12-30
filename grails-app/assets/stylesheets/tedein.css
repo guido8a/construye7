@@ -856,3 +856,149 @@
 @media (prefers-reduced-motion: reduce) {
     .bi-spin { animation: none; }
 }
+
+/* ===== BUSCADOR DEL ÁRBOL ===== */
+.tree-toolbar .search-box {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border: 1px solid var(--border-soft, #e3e9ee);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    flex: 0 1 320px;
+    position: relative;
+    transition: all 0.2s ease;
+}
+
+.tree-toolbar .search-box:focus-within {
+    border-color: var(--brand-accent, #00a3a3);
+    box-shadow: 0 0 0 3px rgba(0, 163, 163, 0.18);
+}
+
+.tree-toolbar .search-box .search-icon {
+    color: var(--text-muted, #a8b3ba);
+    font-size: 15px;
+    padding-left: 12px;
+    pointer-events: none;
+}
+
+.tree-toolbar .search-box input {
+    border: none;
+    padding: 9px 10px;
+    font-size: 13.5px;
+    outline: none;
+    flex: 1;
+    background: transparent;
+    color: var(--text-primary, #1a2b33);
+}
+
+.tree-toolbar .search-box input::placeholder {
+    color: var(--text-muted, #a8b3ba);
+}
+
+.tree-toolbar .search-box .btn-clear {
+    border: none;
+    background: transparent;
+    color: var(--text-muted, #a8b3ba);
+    padding: 0 12px;
+    cursor: pointer;
+    transition: color 0.2s ease;
+    display: none;
+}
+
+.tree-toolbar .search-box .btn-clear.visible {
+    display: flex;
+    align-items: center;
+}
+
+.tree-toolbar .search-box .btn-clear:hover {
+    color: var(--color-danger, #a23a3a);
+}
+
+/* Contador y navegación */
+.search-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--bg-soft, #f9fbfc);
+    border: 1px solid var(--border-soft, #e3e9ee);
+    border-radius: 10px;
+    padding: 4px 8px 4px 12px;
+}
+
+.search-nav.hidden { display: none !important; }
+
+.search-count {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--brand-primary, #00485a);
+    white-space: nowrap;
+}
+
+.search-nav .btn-tree {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+}
+
+/* Resaltado dentro del árbol */
+.jstree-default .jstree-anchor mark {
+    background: #ffe98a;
+    color: #7a5c00;
+    padding: 0 2px;
+    border-radius: 3px;
+    font-weight: 700;
+}
+
+.jstree-default .jstree-anchor.search-current {
+    background: rgba(0, 163, 163, 0.18) !important;
+    box-shadow: 0 0 0 2px var(--brand-accent, #00a3a3) !important;
+    border-radius: 6px;
+}
+
+/* ==========================================================================
+   GRID DE BOOTSTRAP DENTRO DE .tedein-form
+   Aísla el row/col de posibles conflictos con otros CSS
+   ========================================================================== */
+
+.tedein-form .row {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    margin-left: -8px !important;
+    margin-right: -8px !important;
+    margin-bottom: 18px !important;
+    width: calc(100% + 16px) !important;
+}
+
+.tedein-form .row > [class*="col-"] {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+}
+
+.tedein-form .row .form-group {
+    margin-bottom: 0 !important;
+    width: 100% !important;
+}
+
+.tedein-form .row .input-wrapper {
+    width: 100% !important;
+}
+
+.tedein-form .row .form-control-tedein,
+.tedein-form .row .form-control {
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* En móvil, apilar y devolver margen */
+@media (max-width: 767.98px) {
+    .tedein-form .row .form-group {
+        margin-bottom: 18px !important;
+    }
+    .tedein-form .row {
+        margin-bottom: 0 !important;
+    }
+}
