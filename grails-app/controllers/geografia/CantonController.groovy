@@ -1,4 +1,4 @@
-package janus
+package geografia
 
 import grails.gorm.transactions.Transactional
 
@@ -25,7 +25,7 @@ class CantonController {
 
                 def cantonInstance
                 if (params.id) {
-                    cantonInstance = Canton.get(params.id)
+                    cantonInstance = geografia.Canton.get(params.id)
                     if (!cantonInstance) {
                         flash.clase = "alert-error"
                         flash.message = "No se encontró Canton con id " + params.id
@@ -34,7 +34,7 @@ class CantonController {
                     cantonInstance.properties = params
                 }//es edit
                 else {
-                    cantonInstance = new Canton(params)
+                    cantonInstance = new geografia.Canton(params)
                 } //es create
                 if (!cantonInstance.save(flush: true)) {
                     flash.clase = "alert-error"
@@ -66,7 +66,7 @@ class CantonController {
 
                 def parroquiaInstance
                 if (params.id) {
-                    parroquiaInstance = Parroquia.get(params.id)
+                    parroquiaInstance = geografia.Parroquia.get(params.id)
                     if (!parroquiaInstance) {
                         flash.clase = "alert-error"
 //                        flash.message = "No se encontró Canton con id " + params.id
@@ -76,7 +76,7 @@ class CantonController {
                     parroquiaInstance.properties = params
                 }//es edit
                 else {
-                    parroquiaInstance = new Parroquia(params)
+                    parroquiaInstance = new geografia.Parroquia(params)
                 } //es create
                 if (!parroquiaInstance.save(flush: true)) {
                     flash.clase = "alert-error"
@@ -125,8 +125,8 @@ class CantonController {
         switch (params.tipo) {
 
             case "canton":
-                def canton = Canton.get(params.id)
-                def parroquias = Parroquia.findAllByCanton(canton)
+                def canton = geografia.Canton.get(params.id)
+                def parroquias = geografia.Parroquia.findAllByCanton(canton)
                 def band = true
                 def p = [:]
                 p.actionName = "deleteFromTree: Canton"
@@ -143,9 +143,9 @@ class CantonController {
                 break;
             case "parroquia":
 
-                def parroquia = Parroquia.get(params.id)
+                def parroquia = geografia.Parroquia.get(params.id)
                 def obra = Obra.findAllByParroquia(parroquia)
-                def comunidad = Comunidad.findAllByParroquia(parroquia)
+                def comunidad = geografia.Comunidad.findAllByParroquia(parroquia)
 
                 params.actionName = "deleteFromTree: Parroquia"
 
@@ -162,7 +162,7 @@ class CantonController {
 
             case "comunidad":
 
-                def comunidad = Comunidad.get(params.id)
+                def comunidad = geografia.Comunidad.get(params.id)
 
                 def obra = Obra.findAllByComunidad(comunidad)
 
@@ -177,11 +177,11 @@ class CantonController {
     def editarCanton = {
         def obj, crear
         if (params.id) {
-            obj = Canton.get(params.id)
+            obj = geografia.Canton.get(params.id)
             crear = false
         } else {
-            obj = new Canton()
-            obj.provincia = Provincia.get(params.padre)
+            obj = new geografia.Canton()
+            obj.provincia = geografia.Provincia.get(params.padre)
             crear = true
         }
         return [cantonInstance: obj, tipo: params.tipo, crear: crear]
@@ -189,11 +189,11 @@ class CantonController {
     def editarParroquia = {
         def obj, crear
         if (params.id) {
-            obj = Parroquia.get(params.id)
+            obj = geografia.Parroquia.get(params.id)
             crear = false
         } else {
-            obj = new Parroquia()
-            obj.canton = Canton.get(params.padre)
+            obj = new geografia.Parroquia()
+            obj.canton = geografia.Canton.get(params.padre)
             crear = true
         }
         return [parroquiaInstance: obj, tipo: params.tipo, crear: crear]
@@ -223,20 +223,20 @@ class CantonController {
     }
 
     def infoProvincia = {
-        def obj = Provincia.get(params.id)
+        def obj = geografia.Provincia.get(params.id)
         return [provinciaInstance: obj]
     }
     def infoCanton = {
-        def obj = Canton.get(params.id)
+        def obj = geografia.Canton.get(params.id)
         return [cantonInstance: obj]
     }
     def infoParroquia = {
-        def obj = Parroquia.get(params.id)
+        def obj = geografia.Parroquia.get(params.id)
         return [parroquiaInstance: obj]
     }
 
     def infoComunidad = {
-        def obj = Comunidad.get(params.id)
+        def obj = geografia.Comunidad.get(params.id)
         return [comunidadInstance: obj]
     }
 
@@ -272,7 +272,7 @@ class CantonController {
         if (id == "#") {
             //root
 //            def hh = Provincia.countByZonaIsNull()
-            def hh = Provincia.count()
+            def hh = geografia.Provincia.count()
             if (hh > 0) {
                 clase = "hasChildren jstree-closed"
             }
@@ -284,12 +284,12 @@ class CantonController {
 //            println "---- no es raiz... procesa: $tipo"
 
             if(id == 'root'){
-                hijos = Provincia.findAll().sort{it.nombre}
+                hijos = geografia.Provincia.findAll().sort{it.nombre}
                 def data = ""
                 ico = ", \"icon\":\"bi bi-geo-alt-fill text-success\""
                 hijos.each { hijo ->
 //                println "procesa ${hijo.nombre}"
-                    clase = Canton.findByProvincia(hijo) ? "jstree-closed hasChildren" : "jstree-closed"
+                    clase = geografia.Canton.findByProvincia(hijo) ? "jstree-closed hasChildren" : "jstree-closed"
                     tree += "<li id='prov_" + hijo.id + "' class='" + clase + "' ${data} data-jstree='{\"type\":\"${"principal"}\" ${ico}}' >"
                     tree += "<a href='#' class='label_arbol'>" + hijo?.nombre + "</a>"
                     tree += "</li>"
@@ -297,29 +297,29 @@ class CantonController {
             }else{
                 switch(tipo) {
                     case "prov":
-                        hijos = Canton.findAllByProvincia(Provincia.get(id), [sort: params.sort])
+                        hijos = geografia.Canton.findAllByProvincia(geografia.Provincia.get(id), [sort: params.sort])
                         liId = "cntn_"
                         ico = ", \"icon\":\"bi bi-geo-fill text-info\""
                         hijos.each { h ->
-                            clase = Parroquia.findByCanton(h)? "jstree-closed hasChildren" : ""
+                            clase = geografia.Parroquia.findByCanton(h)? "jstree-closed hasChildren" : ""
                             tree += "<li id='" + liId + h.id + "' class='" + clase + "' data-jstree='{\"type\":\"${"canton"}\" ${ico}}'>"
                             tree += "<a href='#' class='label_arbol'>" + h.nombre + "</a>"
                             tree += "</li>"
                         }
                         break
                     case "cntn":
-                        hijos = Parroquia.findAllByCanton(Canton.get(id), [sort: params.sort])
+                        hijos = geografia.Parroquia.findAllByCanton(geografia.Canton.get(id), [sort: params.sort])
                         liId = "parr_"
                         ico = ", \"icon\":\"bi bi-geo text-danger\""
                         hijos.each { h ->
-                            clase = Comunidad.findByParroquia(h)? "jstree-closed hasChildren" : ""
+                            clase = geografia.Comunidad.findByParroquia(h)? "jstree-closed hasChildren" : ""
                             tree += "<li id='" + liId + h.id + "' class='" + clase + "' data-jstree='{\"type\":\"${"parroquia"}\" ${ico}}'>"
                             tree += "<a href='#' class='label_arbol'>" + h.nombre + "</a>"
                             tree += "</li>"
                         }
                         break
                     case "parr":
-                        hijos = Comunidad.findAllByParroquia(Parroquia.get(id), [sort: params.sort])
+                        hijos = geografia.Comunidad.findAllByParroquia(geografia.Parroquia.get(id), [sort: params.sort])
                         liId = "cmnd_"
                         ico = ", \"icon\":\"bi bi-info-circle-fill text-warning\""
                         hijos.each { h ->
@@ -342,13 +342,13 @@ class CantonController {
 
     def list() {
         params.max = Math.min(params.max ? params.int('max') : 10, 100)
-        [cantonInstanceList: Canton.list(params), cantonInstanceTotal: Canton.count(), params: params]
+        [cantonInstanceList: geografia.Canton.list(params), cantonInstanceTotal: geografia.Canton.count(), params: params]
     } //list
 
     def form_ajax() {
-        def cantonInstance = new Canton(params)
+        def cantonInstance = new geografia.Canton(params)
         if (params.id) {
-            cantonInstance = Canton.get(params.id)
+            cantonInstance = geografia.Canton.get(params.id)
         } //es edit
         return [cantonInstance: cantonInstance, padre: params.padre ?: cantonInstance?.provincia?.id]
     } //form_ajax
@@ -358,13 +358,13 @@ class CantonController {
 
         def cantonInstance
 
-        if(Canton.findAllByNumeroAndIdNotEqual(params.numero.trim(), params.id)){
+        if(geografia.Canton.findAllByNumeroAndIdNotEqual(params.numero.trim(), params.id)){
             render "no_Ya existe un cantón registrado con este número"
             return
         }
 
         if(params.id) {
-            cantonInstance = Canton.get(params.id)
+            cantonInstance = geografia.Canton.get(params.id)
             if(!cantonInstance) {
                 render "no_No se encontró el cantón"
                 return
@@ -378,7 +378,7 @@ class CantonController {
             }
         }//es edit
         else {
-            cantonInstance = new Canton(params)
+            cantonInstance = new geografia.Canton(params)
         } //es create
         if (!cantonInstance.save(flush: true)) {
             render "no_Error al guardar el cantón"
@@ -388,12 +388,12 @@ class CantonController {
     } //save
 
     def show_ajax() {
-        def cantonInstance = Canton.get(params.id)
+        def cantonInstance = geografia.Canton.get(params.id)
         [cantonInstance: cantonInstance]
     } //show
 
     def borrarCanton_ajax () {
-        def canton = Canton.get(params.id)
+        def canton = geografia.Canton.get(params.id)
 
         try{
             canton.delete(flush: true)

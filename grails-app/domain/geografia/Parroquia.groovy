@@ -1,4 +1,4 @@
-package janus
+package geografia
 
 import grails.plugins.orm.auditable.Auditable
 

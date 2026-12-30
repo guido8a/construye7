@@ -1,6 +1,6 @@
-<%@ page import="janus.Provincia" %>
+<%@ page import="geografia.Provincia" %>
 
-<%@ page import="janus.Provincia" %>
+<%@ page import="geografia.Provincia" %>
 
 <g:form class="tedein-form" name="frmSave-cantonInstance" action="save_ajax">
     <g:hiddenField name="id" value="${cantonInstance?.id}"/>
@@ -46,10 +46,10 @@
                 </label>
                 <div class="input-wrapper">
                     <g:select id="provincia" name="provincia"
-                              from="${janus.Provincia.list()}"
+                              from="${geografia.Provincia.list()}"
                               optionKey="id" optionValue="nombre"
                               class="many-to-one form-control-tedein"
-                              value="${cantonInstance?.provincia?.id ?: janus.Provincia.get(padre)?.id}"/>
+                              value="${cantonInstance?.provincia?.id ?: geografia.Provincia.get(padre)?.id}"/>
                     <p class="help-block ui-helper-hidden"></p>
                 </div>
             </div>

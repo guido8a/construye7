@@ -32,7 +32,8 @@
     .tedein-navbar .navbar-nav .nav-link:hover,
     .tedein-navbar .navbar-nav .nav-link:focus {
         color: #fff !important;
-        background: rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-1px);
     }
 
     .tedein-navbar .dropdown-menu {

@@ -1,6 +1,7 @@
 package janus
 
 import grails.plugins.orm.auditable.Auditable
+import item.Item
 import seguridad.Persona
 
 class Parametros implements Auditable {
@@ -27,8 +28,8 @@ class Parametros implements Auditable {
     double indiceCostosIndirectosVehiculos
     double indiceCostosIndirectosPromocion
     double indiceCostosIndirectosTimbresProvinciales
-//    Item chofer
-//    Item volquete
+    Item chofer
+    Item volquete
     int iva
     double inflacion
     int valida
