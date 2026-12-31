@@ -309,42 +309,7 @@
     var $treeContainer = $("#tree");
     var spinner = '<i class="fa fa-spinner fa-spin fa-2x"></i>';
 
-    function createEditProvincia(id) {
-        var title = id ? "Editar" : "Crear";
-        var data = id ? {id : id} : {};
-        $.ajax({
-            type    : "POST",
-            url     : "${createLink(controller: 'provincia', action:'form_ajax')}",
-            data    : data,
-            success : function (msg) {
-                var b = bootbox.dialog({
-                    id    : "dlgCreateEdit",
-                    title : title + " Provincia",
-                    message : msg,
-                    buttons : {
-                        cancelar : {
-                            label     : "Cancelar",
-                            className : "btn-primary",
-                            callback  : function () {}
-                        },
-                        guardar  : {
-                            id        : "btnSave",
-                            label     : "<i class='fa fa-save'></i> Guardar",
-                            className : "btn-success",
-                            callback  : function () {
-                                return submitFormProvincia();
-                            }
-                        }
-                    }
-                });
-                setTimeout(function () {
-                    b.find(".form-control").first().focus()
-                }, 500);
-            }
-        });
-    }
-
-    function createEditCanton(id, parentId) {
+     function createEditCanton(id, parentId) {
         var title = id ? "Editar" : "Crear";
         var data = id ? {id : id} : {};
         if (parentId) data.padre = parentId;
@@ -360,13 +325,13 @@
                     message : msg,
                     buttons : {
                         cancelar : {
-                            label     : "Cancelar",
+                            label     : "<i class='bi bi-x-lg'></i> Cancelar",
                             className : "btn-primary",
                             callback  : function () {}
                         },
                         guardar  : {
                             id        : "btnSave",
-                            label     : "<i class='fa fa-save'></i> Guardar",
+                            label     : "<i class='bi bi-save-fill'></i> Guardar",
                             className : "btn-success",
                             callback  : function () {
                                 return submitFormCanton();
@@ -397,13 +362,13 @@
                     message : msg,
                     buttons : {
                         cancelar : {
-                            label     : "Cancelar",
+                            label     : "<i class='bi bi-x-lg'></i> Cancelar",
                             className : "btn-primary",
                             callback  : function () {}
                         },
                         guardar  : {
                             id        : "btnSave",
-                            label     : "<i class='fa fa-save'></i> Guardar",
+                            label     : "<i class='bi bi-save-fill'></i> Guardar",
                             className : "btn-success",
                             callback  : function () {
                                 return submitFormParroquia();
@@ -434,13 +399,13 @@
                     message : msg,
                     buttons : {
                         cancelar : {
-                            label     : "Cancelar",
+                            label     : "<i class='bi bi-x-lg'></i> Cancelar",
                             className : "btn-primary",
                             callback  : function () {}
                         },
                         guardar  : {
                             id        : "btnSave",
-                            label     : "<i class='fa fa-save'></i> Guardar",
+                            label     : "<i class='bi bi-save-fill'></i> Guardar",
                             className : "btn-success",
                             callback  : function () {
                                 return submitFormComunidad();
@@ -454,36 +419,6 @@
             }
         });
     }
-
-    // function submitFormProvincia() {
-    //     var $form = $("#frmSave-provinciaInstance");
-    //     var $btn = $("#dlgCreateEdit").find("#btnSave");
-    //     if ($form.valid()) {
-    //         var data = $form.serialize();
-    //         $btn.replaceWith(spinner);
-    //         var dialog = cargarLoader("Guardando...");
-    //         $.ajax({
-    //             type    : "POST",
-    //             url     : $form.attr("action"),
-    //             data    : data,
-    //             success : function (msg) {
-    //                 dialog.modal('hide');
-    //                 var parts = msg.split("_");
-    //                 if(parts[0] === 'ok'){
-    //                     log(parts[1], "success");
-    //                     setTimeout(function () {
-    //                         location.reload();
-    //                     }, 1000);
-    //                 }else{
-    //                     bootbox.alert('<i class="fa fa-exclamation-triangle text-danger fa-3x"></i> ' + '<strong style="font-size: 14px">' + parts[1] + '</strong>');
-    //                     return false;
-    //                 }
-    //             }
-    //         });
-    //     } else {
-    //         return false;
-    //     }
-    // }
 
     function submitFormCanton() {
         var $form = $("#frmSave-cantonInstance");
@@ -516,30 +451,28 @@
 
     function submitFormParroquia() {
         var $form = $("#frmSave-parroquiaInstance");
-        var $btn = $("#dlgCreateEditP").find("#btnSave");
         if ($form.valid()) {
             $("#canton").attr("disabled", false);
             var data = $form.serialize();
-            $btn.replaceWith(spinner);
             var dialog = cargarLoader("Guardando...");
             $.ajax({
                 type    : "POST",
                 url     : $form.attr("action"),
                 data    : data,
                 success : function (msg) {
-                    dialog.modal('hide');
+                    cerrarLoader(dialog)
                     var parts = msg.split("_");
                     if(parts[0] === 'ok'){
-                        log(parts[1], "success");
+                        resultado(parts[1], "success");
                         setTimeout(function () {
                             location.reload();
                         }, 1000);
                     }else{
-                        bootbox.alert('<i class="fa fa-exclamation-triangle text-danger fa-3x"></i> ' + '<strong style="font-size: 14px">' + parts[1] + '</strong>');
-                        return false;
+                        resultado(parts[1], "error");
                     }
                 }
             });
+            return false
         } else {
             return false;
         }
@@ -547,30 +480,28 @@
 
     function submitFormComunidad() {
         var $form = $("#frmSave-comunidadInstance");
-        var $btn = $("#dlgCreateEditCo").find("#btnSave");
         if ($form.valid()) {
             $("#parroquia").attr("disabled", false);
             var data = $form.serialize();
-            $btn.replaceWith(spinner);
             var dialog = cargarLoader("Guardando...");
             $.ajax({
                 type    : "POST",
                 url     : $form.attr("action"),
                 data    : data,
                 success : function (msg) {
-                    dialog.modal('hide');
+                    cerrarLoader(dialog);
                     var parts = msg.split("_");
                     if(parts[0] === 'ok'){
-                        log(parts[1], "success");
+                        resultado(parts[1], "success");
                         setTimeout(function () {
                             location.reload();
                         }, 1000);
                     }else{
-                        bootbox.alert('<i class="fa fa-exclamation-triangle text-danger fa-3x"></i> ' + '<strong style="font-size: 14px">' + parts[1] + '</strong>');
-                        return false;
+                        resultado(parts[1], "error");
                     }
                 }
             });
+            return false
         } else {
             return false;
         }
@@ -591,95 +522,41 @@
 
         var agregarCanton = {
             label  : "Agregar Cantón",
-            icon   : "bi bi-geo-fill",
+            icon   : "bi bi-geo-fill text-success",
             action : function () { createEditCanton(null, nodeId); }
         };
-
-        // var agregarCanton2 = {
-        //     label  : "Agregar Cantón",
-        //     icon   : "bi bi-geo-fill text-info",
-        //     action : function () {
-        //         createEditCanton(null, $node.parent().parent().children()[1].id.split("_")[1]);
-        //     }
-        // };
-
         var agregarParroquia = {
             label  : "Agregar Parroquia",
             icon   : "bi bi-geo text-danger",
             action : function () { createEditParroquia(null, nodeId); }
         };
-
-        // var agregarParroquia2 = {
-        //     label  : "Agregar Parroquia",
-        //     icon   : "bi bi-geo text-danger",
-        //     action : function () {
-        //         createEditParroquia(null, $node.parent().parent().children()[1].id.split("_")[1]);
-        //     }
-        // };
-
         var agregarComunidad = {
             label  : "Agregar Comunidad",
             icon   : "bi bi-info-circle-fill text-warning",
             action : function () { createEditComunidad(null, nodeId); }
         };
 
-        // var agregarComunidad2 = {
-        //     label  : "Agregar Comunidad",
-        //     icon   : "bi bi-info-circle-fill text-warning",
-        //     action : function () {
-        //         createEditComunidad(null, $node.parent().parent().children()[1].id.split("_")[1]);
-        //     }
-        // };
-
-        // var editarProvincia = {
-        //     label  : "Editar Provincia",
-        //     icon   : "bi bi-pencil text-info",
-        //     action : function () { createEditProvincia(nodeId); }
-        // };
-
         var editarCanton = {
             label  : "Editar Cantón",
-            icon   : "bi bi-pencil text-info",
+            icon   : "bi bi-pencil-fill text-info",
             action : function () { createEditCanton(nodeId, null); }
         };
 
         var editarParroquia = {
             label  : "Editar Parroquia",
-            icon   : "bi bi-pencil text-info",
+            icon   : "bi bi-pencil-fill text-info",
             action : function () { createEditParroquia(nodeId, null); }
         };
 
         var editarComunidad = {
             label  : "Editar Comunidad",
-            icon   : "bi bi-pencil text-info",
+            icon   : "bi bi-pencil-fill text-info",
             action : function () { createEditComunidad(nodeId, null); }
         };
 
-        %{--var verProvincia = {--}%
-        %{--    label            : '<i class="bi bi-laptop-fill text-info"></i>' + "Ver datos de la provincia",--}%
-        %{--    // icon             : "bi bi-laptop text-info",--}%
-        %{--    // separator_before : true,--}%
-        %{--    action           : function () {--}%
-        %{--        $.ajax({--}%
-        %{--            type    : "POST",--}%
-        %{--            url     : "${createLink(controller: "provincia", action:'show_ajax')}",--}%
-        %{--            data    : { id : nodeId },--}%
-        %{--            success : function (msg) {--}%
-        %{--                bootbox.dialog({--}%
-        %{--                    title   : "Ver Provincia",--}%
-        %{--                    message : msg,--}%
-        %{--                    buttons : {--}%
-        %{--                        ok : { label : "Aceptar", className : "btn-primary", callback : function () {} }--}%
-        %{--                    }--}%
-        %{--                });--}%
-        %{--            }--}%
-        %{--        });--}%
-        %{--    }--}%
-        %{--};--}%
-
         var verCanton = {
             label            : "Ver datos del cantón",
-            icon             : "bi bi-laptop text-info",
+            icon             : "bi bi-laptop-fill text-info",
             // separator_before : true,
             action           : function () {
                 $.ajax({
@@ -701,7 +578,7 @@
 
         var verParroquia = {
             label            : "Ver datos de la parroquia",
-            icon             : "bi bi-laptop text-info",
+            icon             : "bi bi-laptop-fill text-info",
             // separator_before : true,
             action           : function () {
                 $.ajax({
@@ -710,7 +587,7 @@
                     data    : { id : nodeId },
                     success : function (msg) {
                         bootbox.dialog({
-                            title   : "Ver Parroquia",
+                            title   : "Ver datos de la Parroquia",
                             message : msg,
                             buttons : {
                                 ok : { label : "Aceptar", className : "btn-primary", callback : function () {} }
@@ -723,7 +600,7 @@
 
         var verComunidad = {
             label            : "Ver datos de la comunidad",
-            icon             : "bi bi-laptop text-info",
+            icon             : "bi bi-laptop-fill text-info",
             // separator_before : true,
             action           : function () {
                 $.ajax({
@@ -732,7 +609,7 @@
                     data    : { id : nodeId },
                     success : function (msg) {
                         bootbox.dialog({
-                            title   : "Ver Comunidad",
+                            title   : "Ver datos de la Comunidad",
                             message : msg,
                             buttons : {
                                 ok : { label : "Aceptar", className : "btn-primary", callback : function () {} }
@@ -745,12 +622,12 @@
 
         var borrarCanton = {
             label            : "Borrar Cantón",
-            icon             : "bi bi-trash text-danger",
+            icon             : "bi bi-trash-fill text-danger",
             // separator_before : true,
             action           : function () {
                 bootbox.confirm({
-                    title: "Borrar Cantón",
-                    message: "Está seguro de borrar este cantón? Esta acción no puede deshacerse.",
+                    title: '<i class="bi bi-trash-fill text-danger"></i>' + "Borrar Cantón",
+                    message: "Está seguro de borrar este cantón?.",
                     buttons: {
                         cancel:  { label: '<i class="bi bi-x-lg"></i> Cancelar', className: 'btn-primary' },
                         confirm: { label: '<i class="bi bi-trash"></i> Borrar', className: 'btn-danger' }
@@ -763,12 +640,12 @@
                                 url: '${createLink(controller: 'canton', action: 'borrarCanton_ajax')}',
                                 data:{ id: nodeId },
                                 success: function (msg) {
-                                    dialog.modal('hide');
+                                   cerrarLoader(dialog);
                                     if(msg === 'ok'){
-                                        log("Cantón borrado correctamente","success");
+                                        resultado("Cantón borrado correctamente","success");
                                         setTimeout(function () { location.reload(); }, 1000);
                                     }else{
-                                        log("Error al borrar el canton", "error")
+                                        resultado("Error al borrar el canton", "error")
                                     }
                                 }
                             });
@@ -780,12 +657,12 @@
 
         var borrarParroquia = {
             label            : "Borrar Parroquia",
-            icon             : "bi bi-trash text-danger",
+            icon             : "bi bi-trash-fill text-danger",
             // separator_before : true,
             action           : function () {
                 bootbox.confirm({
-                    title: "Borrar Parroquia",
-                    message: "Está seguro de borrar esta parroquia? Esta acción no puede deshacerse.",
+                    title: '<i class="bi bi-trash-fill text-danger"></i>' + "Borrar Parroquia",
+                    message: "Está seguro de borrar esta parroquia?",
                     buttons: {
                         cancel:  { label: '<i class="bi bi-x-lg"></i> Cancelar', className: 'btn-primary' },
                         confirm: { label: '<i class="bi bi-trash"></i> Borrar', className: 'btn-danger' }
@@ -798,12 +675,12 @@
                                 url: '${createLink(controller: 'parroquia', action: 'borrarParroquia_ajax')}',
                                 data:{ id: nodeId },
                                 success: function (msg) {
-                                    dialog.modal('hide');
+                                   cerrarLoader(dialog);
                                     if(msg === 'ok'){
-                                        log("Parroquia borrada correctamente","success");
+                                        resultado("Parroquia borrada correctamente","success");
                                         setTimeout(function () { location.reload(); }, 1000);
                                     }else{
-                                        log("Error al borrar la parroquia", "error")
+                                        resultado("Error al borrar la parroquia", "error")
                                     }
                                 }
                             });
@@ -815,12 +692,12 @@
 
         var borrarComunidad = {
             label            : "Borrar comunidad",
-            icon             : "bi bi-trash text-danger",
+            icon             : "bi bi-trash-fill text-danger",
             // separator_before : true,
             action           : function () {
                 bootbox.confirm({
-                    title: "Borrar Comunidad",
-                    message: "Está seguro de borrar esta comunidad? Esta acción no puede deshacerse.",
+                    title: '<i class="bi bi-trash-fill text-danger"></i>' + "Borrar Comunidad",
+                    message: "Está seguro de borrar esta comunidad?",
                     buttons: {
                         cancel:  { label: '<i class="bi bi-x-lg"></i> Cancelar', className: 'btn-primary' },
                         confirm: { label: '<i class="bi bi-trash"></i> Borrar', className: 'btn-danger' }
@@ -833,13 +710,13 @@
                                 url: '${createLink(controller: 'comunidad', action: 'borrarComunidad_ajax')}',
                                 data:{ id: nodeId },
                                 success: function (msg) {
-                                    dialog.modal('hide');
+                                    cerrarLoader(dialog);
                                     var parts = msg.split("_")
                                     if(parts[0] === 'ok'){
-                                        log(parts[1],"success");
+                                        resultado(parts[1],"success");
                                         setTimeout(function () { location.reload(); }, 1000);
                                     }else{
-                                        log(parts[1], "error")
+                                        resultado(parts[1], "error")
                                     }
                                 }
                             });
@@ -850,25 +727,19 @@
         };
 
         if (esRoot) {
-            // items.agregarProvincia = agregarProvincia;
         } else if (esPrincipal) {
             items.agregarCanton = agregarCanton;
-            // items.verProvincia = verProvincia;
-            // items.editarProvincia = editarProvincia;
         } else if (esCanton) {
-            // items.agregarCanton = agregarCanton2;
             items.agregarParroquia = agregarParroquia;
             items.verCanton = verCanton;
             items.editarCanton = editarCanton;
             items.borrarCanton = borrarCanton;
         } else if (esParroquia) {
-            // items.agregarParroquia = agregarParroquia2;
             items.agregarComunidad = agregarComunidad;
             items.verParroquia = verParroquia;
             items.editarParroquia = editarParroquia;
             items.borrarParroquia = borrarParroquia;
         } else if (esComunidad) {
-            // items.agregarComunidad = agregarComunidad2;
             items.verComunidad = verComunidad;
             items.editarComunidad = editarComunidad;
             items.borrarComunidad = borrarComunidad;
@@ -876,22 +747,6 @@
         return items;
     }
 
-    // Forzar que el menú contextual se renderice fuera del contenedor con scroll
-    $(function () {
-        $(document).on("contextmenu", "#tree .jstree-anchor", function (e) {
-            setTimeout(function () {
-                var $ctx = $(".vakata-context");
-                if ($ctx.length && $ctx.parent()[0] !== document.body) {
-                    var offset = $ctx.offset();
-                    $ctx.appendTo("body").css({
-                        top  : offset.top + "px",
-                        left : offset.left + "px",
-                        position : "absolute"
-                    });
-                }
-            }, 10);
-        });
-    });
 
     function scrollToNode($scrollTo) {
         $treeContainer.jstree("deselect_all").jstree("select_node", $scrollTo).animate({
@@ -1181,10 +1036,8 @@
                 setTimeout(function () { runSearch(searchTerm); }, 100);
             }
         });
-
     })();
 
 </script>
-
 </body>
 </html>

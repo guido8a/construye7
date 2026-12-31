@@ -1,7 +1,5 @@
 <%@ page import="geografia.Provincia" %>
 
-<%@ page import="geografia.Provincia" %>
-
 <g:form class="tedein-form" name="frmSave-cantonInstance" action="save_ajax">
     <g:hiddenField name="id" value="${cantonInstance?.id}"/>
     <div class="row">
@@ -119,7 +117,7 @@
 
     $(".form-control-tedein").keydown(function (ev) {
         if (ev.keyCode === 13) {
-            submitForm();
+            submitFormCanton();
             return false;
         }
         return true;
@@ -132,6 +130,4 @@
         }
     });
 
-
 </script>
-

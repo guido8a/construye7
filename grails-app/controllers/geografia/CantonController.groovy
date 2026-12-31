@@ -2,243 +2,236 @@ package geografia
 
 import grails.gorm.transactions.Transactional
 
-
-//import janus.Obra
-
 class CantonController {
 
     static allowedMethods = [save: "POST", update: "POST", delete: "POST"]
 
-    def editar = {
-        redirect(action: 'editar' + (params.tipo).capitalize(), params: params)
-    }
+//    def loadTreePart = {
+//        render(makeBasicTree(params.tipo, params.id))
+//    }
 
-    def loadTreePart = {
-        render(makeBasicTree(params.tipo, params.id))
-    }
-
-    def saveFromTree = {
-
-        switch (params.tipo) {
-
-            case "canton":
-
-                def cantonInstance
-                if (params.id) {
-                    cantonInstance = geografia.Canton.get(params.id)
-                    if (!cantonInstance) {
-                        flash.clase = "alert-error"
-                        flash.message = "No se encontró Canton con id " + params.id
-                        return
-                    }//no existe el objeto
-                    cantonInstance.properties = params
-                }//es edit
-                else {
-                    cantonInstance = new geografia.Canton(params)
-                } //es create
-                if (!cantonInstance.save(flush: true)) {
-                    flash.clase = "alert-error"
-                    def str = "<h4>No se pudo guardar Canton " + (cantonInstance.id ? cantonInstance.id : "") + "</h4>"
-
-                    str += "<ul>"
-                    cantonInstance.errors.allErrors.each { err ->
-                        def msg = err.defaultMessage
-                        err.arguments.eachWithIndex {  arg, i ->
-                            msg = msg.replaceAll("\\{" + i + "}", arg.toString())
-                        } ''
-                        str += "<li>" + msg + "</li>"
-                    }
-                    str += "</ul>"
-
-                    flash.message = str
-                    return
-                }
-
-                if (params.id) {
-                    flash.clase = "alert-success"
-                    flash.message = "Se ha actualizado correctamente Canton " + cantonInstance.nombre
-                } else {
-                    flash.clase = "alert-success"
-                    flash.message = "Se ha creado correctamente Canton " + cantonInstance.nombre
-                }
-                break;
-            case "parroquia":
-
-                def parroquiaInstance
-                if (params.id) {
-                    parroquiaInstance = geografia.Parroquia.get(params.id)
-                    if (!parroquiaInstance) {
-                        flash.clase = "alert-error"
+//    def saveFromTree = {
+//
+//        switch (params.tipo) {
+//
+//            case "canton":
+//
+//                def cantonInstance
+//                if (params.id) {
+//                    cantonInstance = geografia.Canton.get(params.id)
+//                    if (!cantonInstance) {
+//                        flash.clase = "alert-error"
 //                        flash.message = "No se encontró Canton con id " + params.id
-//                        redirect(action: 'list')
-                        return
-                    }//no existe el objeto
-                    parroquiaInstance.properties = params
-                }//es edit
-                else {
-                    parroquiaInstance = new geografia.Parroquia(params)
-                } //es create
-                if (!parroquiaInstance.save(flush: true)) {
-                    flash.clase = "alert-error"
-                    def str = "<h4>No se pudo guardar Parroquia " + (parroquiaInstance.id ? parroquiaInstance.id : "") + "</h4>"
-
-                    str += "<ul>"
-                    parroquiaInstance.errors.allErrors.each { err ->
-                        def msg = err.defaultMessage
-                        err.arguments.eachWithIndex {  arg, i ->
-                            msg = msg.replaceAll("\\{" + i + "}", arg.toString())
-                        }
-                        str += "<li>" + msg + "</li>"
-                    }
-                    str += "</ul>"
-
-                    flash.message = str
-                    render str
-//                    redirect(action: 'list')
-
-//                    loadTreePart()
-
-                    return
-                }
-
-                if (params.id) {
-                    flash.clase = "alert-success"
-                    flash.message = "Se ha actualizado correctamente parroquia " + parroquiaInstance.nombre
-
-                } else {
-                    flash.clase = "alert-success"
-                    flash.message = "Se ha creado correctamente Parroquia " + parroquiaInstance.nombre
-                }
-
-                break;
-
-            case "comunidad":
-
-                break;
-        }
-
-        render ("OK")
-    }
-
-    def deleteFromTree = {
-
-        switch (params.tipo) {
-
-            case "canton":
-                def canton = geografia.Canton.get(params.id)
-                def parroquias = geografia.Parroquia.findAllByCanton(canton)
-                def band = true
-                def p = [:]
-                p.actionName = "deleteFromTree: Canton"
-                p.controllerName = "Zona"
-                if (parroquias.size() != 0  ){
-
-                    render ("No se puede borrar el Cantón " + canton?.nombre)
-                }else {
-                    canton.delete(flush:  true)
-                    render ("OK")
-                }
-
-
-                break;
-            case "parroquia":
-
-                def parroquia = geografia.Parroquia.get(params.id)
-                def obra = Obra.findAllByParroquia(parroquia)
-                def comunidad = geografia.Comunidad.findAllByParroquia(parroquia)
-
-                params.actionName = "deleteFromTree: Parroquia"
-
-                if (comunidad.size() != 0 && obra.size() != 0 ){
-
-                    render("No se puede borrar la Parroquia " + parroquia.nombre)
-
-                } else {
-
-                    parroquia.delete(flush: true)
-                    render ("OK")
-                }
-                break;
-
-            case "comunidad":
-
-                def comunidad = geografia.Comunidad.get(params.id)
-
-                def obra = Obra.findAllByComunidad(comunidad)
-
-                params.actionName = "deleteFromTree: Comunidad"
-
-                comunidad.delete(flush:  true)
-                render ("OK")
-                break;
-        }
-    }
-
-    def editarCanton = {
-        def obj, crear
-        if (params.id) {
-            obj = geografia.Canton.get(params.id)
-            crear = false
-        } else {
-            obj = new geografia.Canton()
-            obj.provincia = geografia.Provincia.get(params.padre)
-            crear = true
-        }
-        return [cantonInstance: obj, tipo: params.tipo, crear: crear]
-    }
-    def editarParroquia = {
-        def obj, crear
-        if (params.id) {
-            obj = geografia.Parroquia.get(params.id)
-            crear = false
-        } else {
-            obj = new geografia.Parroquia()
-            obj.canton = geografia.Canton.get(params.padre)
-            crear = true
-        }
-        return [parroquiaInstance: obj, tipo: params.tipo, crear: crear]
-    }
-
-    def editarComunidad = {
-
-        def obj,crear
-//        if (params.id){
-//            obj =  Comunidad.get(params.id)
-//            crear = false
+//                        return
+//                    }//no existe el objeto
+//                    cantonInstance.properties = params
+//                }//es edit
+//                else {
+//                    cantonInstance = new geografia.Canton(params)
+//                } //es create
+//                if (!cantonInstance.save(flush: true)) {
+//                    flash.clase = "alert-error"
+//                    def str = "<h4>No se pudo guardar Canton " + (cantonInstance.id ? cantonInstance.id : "") + "</h4>"
 //
-//        }else {
-//            obj = new Comunidad();
-//            obj.parroquia = Parroquia.get(params.padre)
-//            crear = true
+//                    str += "<ul>"
+//                    cantonInstance.errors.allErrors.each { err ->
+//                        def msg = err.defaultMessage
+//                        err.arguments.eachWithIndex {  arg, i ->
+//                            msg = msg.replaceAll("\\{" + i + "}", arg.toString())
+//                        } ''
+//                        str += "<li>" + msg + "</li>"
+//                    }
+//                    str += "</ul>"
 //
+//                    flash.message = str
+//                    return
+//                }
 //
+//                if (params.id) {
+//                    flash.clase = "alert-success"
+//                    flash.message = "Se ha actualizado correctamente Canton " + cantonInstance.nombre
+//                } else {
+//                    flash.clase = "alert-success"
+//                    flash.message = "Se ha creado correctamente Canton " + cantonInstance.nombre
+//                }
+//                break;
+//            case "parroquia":
+//
+//                def parroquiaInstance
+//                if (params.id) {
+//                    parroquiaInstance = geografia.Parroquia.get(params.id)
+//                    if (!parroquiaInstance) {
+//                        flash.clase = "alert-error"
+////                        flash.message = "No se encontró Canton con id " + params.id
+////                        redirect(action: 'list')
+//                        return
+//                    }//no existe el objeto
+//                    parroquiaInstance.properties = params
+//                }//es edit
+//                else {
+//                    parroquiaInstance = new geografia.Parroquia(params)
+//                } //es create
+//                if (!parroquiaInstance.save(flush: true)) {
+//                    flash.clase = "alert-error"
+//                    def str = "<h4>No se pudo guardar Parroquia " + (parroquiaInstance.id ? parroquiaInstance.id : "") + "</h4>"
+//
+//                    str += "<ul>"
+//                    parroquiaInstance.errors.allErrors.each { err ->
+//                        def msg = err.defaultMessage
+//                        err.arguments.eachWithIndex {  arg, i ->
+//                            msg = msg.replaceAll("\\{" + i + "}", arg.toString())
+//                        }
+//                        str += "<li>" + msg + "</li>"
+//                    }
+//                    str += "</ul>"
+//
+//                    flash.message = str
+//                    render str
+////                    redirect(action: 'list')
+//
+////                    loadTreePart()
+//
+//                    return
+//                }
+//
+//                if (params.id) {
+//                    flash.clase = "alert-success"
+//                    flash.message = "Se ha actualizado correctamente parroquia " + parroquiaInstance.nombre
+//
+//                } else {
+//                    flash.clase = "alert-success"
+//                    flash.message = "Se ha creado correctamente Parroquia " + parroquiaInstance.nombre
+//                }
+//
+//                break;
+//
+//            case "comunidad":
+//
+//                break;
 //        }
+//
+//        render ("OK")
+//    }
 
-        return [comunidadInstance: obj, tipo: params.tipo, crear: crear]
-    }
+//    def deleteFromTree = {
+//
+//        switch (params.tipo) {
+//
+//            case "canton":
+//                def canton = geografia.Canton.get(params.id)
+//                def parroquias = geografia.Parroquia.findAllByCanton(canton)
+//                def band = true
+//                def p = [:]
+//                p.actionName = "deleteFromTree: Canton"
+//                p.controllerName = "Zona"
+//                if (parroquias.size() != 0  ){
+//
+//                    render ("No se puede borrar el Cantón " + canton?.nombre)
+//                }else {
+//                    canton.delete(flush:  true)
+//                    render ("OK")
+//                }
+//
+//
+//                break;
+//            case "parroquia":
+//
+//                def parroquia = geografia.Parroquia.get(params.id)
+//                def obra = Obra.findAllByParroquia(parroquia)
+//                def comunidad = geografia.Comunidad.findAllByParroquia(parroquia)
+//
+//                params.actionName = "deleteFromTree: Parroquia"
+//
+//                if (comunidad.size() != 0 && obra.size() != 0 ){
+//
+//                    render("No se puede borrar la Parroquia " + parroquia.nombre)
+//
+//                } else {
+//
+//                    parroquia.delete(flush: true)
+//                    render ("OK")
+//                }
+//                break;
+//
+//            case "comunidad":
+//
+//                def comunidad = geografia.Comunidad.get(params.id)
+//
+//                def obra = Obra.findAllByComunidad(comunidad)
+//
+//                params.actionName = "deleteFromTree: Comunidad"
+//
+//                comunidad.delete(flush:  true)
+//                render ("OK")
+//                break;
+//        }
+//    }
+
+//    def editarCanton = {
+//        def obj, crear
+//        if (params.id) {
+//            obj = geografia.Canton.get(params.id)
+//            crear = false
+//        } else {
+//            obj = new geografia.Canton()
+//            obj.provincia = geografia.Provincia.get(params.padre)
+//            crear = true
+//        }
+//        return [cantonInstance: obj, tipo: params.tipo, crear: crear]
+//    }
+//    def editarParroquia = {
+//        def obj, crear
+//        if (params.id) {
+//            obj = geografia.Parroquia.get(params.id)
+//            crear = false
+//        } else {
+//            obj = new geografia.Parroquia()
+//            obj.canton = geografia.Canton.get(params.padre)
+//            crear = true
+//        }
+//        return [parroquiaInstance: obj, tipo: params.tipo, crear: crear]
+//    }
+
+//    def editarComunidad = {
+//
+//        def obj,crear
+////        if (params.id){
+////            obj =  Comunidad.get(params.id)
+////            crear = false
+////
+////        }else {
+////            obj = new Comunidad();
+////            obj.parroquia = Parroquia.get(params.padre)
+////            crear = true
+////
+////
+////        }
+//
+//        return [comunidadInstance: obj, tipo: params.tipo, crear: crear]
+//    }
 
 
-    def infoForTree = {
-        redirect(action: 'info' + (params.tipo).capitalize(), params: params)
-    }
+//    def infoForTree = {
+//        redirect(action: 'info' + (params.tipo).capitalize(), params: params)
+//    }
 
-    def infoProvincia = {
-        def obj = geografia.Provincia.get(params.id)
-        return [provinciaInstance: obj]
-    }
-    def infoCanton = {
-        def obj = geografia.Canton.get(params.id)
-        return [cantonInstance: obj]
-    }
-    def infoParroquia = {
-        def obj = geografia.Parroquia.get(params.id)
-        return [parroquiaInstance: obj]
-    }
-
-    def infoComunidad = {
-        def obj = geografia.Comunidad.get(params.id)
-        return [comunidadInstance: obj]
-    }
+//    def infoProvincia = {
+//        def obj = geografia.Provincia.get(params.id)
+//        return [provinciaInstance: obj]
+//    }
+//    def infoCanton = {
+//        def obj = geografia.Canton.get(params.id)
+//        return [cantonInstance: obj]
+//    }
+//    def infoParroquia = {
+//        def obj = geografia.Parroquia.get(params.id)
+//        return [parroquiaInstance: obj]
+//    }
+//
+//    def infoComunidad = {
+//        def obj = geografia.Comunidad.get(params.id)
+//        return [comunidadInstance: obj]
+//    }
 
     def arbol () {
     }
@@ -276,7 +269,6 @@ class CantonController {
             if (hh > 0) {
                 clase = "hasChildren jstree-closed"
             }
-
             tree = "<li id='root' class='root ${clase}' data-jstree='{\"type\":\"root\"}' data-level='0' >" +
                     "<a href='#' class='label_arbol'>División Geográfica</a>" +
                     "</li>"
@@ -336,14 +328,6 @@ class CantonController {
         return tree
     }
 
-    def index() {
-        redirect(action: "list", params: params)
-    } //index
-
-    def list() {
-        params.max = Math.min(params.max ? params.int('max') : 10, 100)
-        [cantonInstanceList: geografia.Canton.list(params), cantonInstanceTotal: geografia.Canton.count(), params: params]
-    } //list
 
     def form_ajax() {
         def cantonInstance = new geografia.Canton(params)
@@ -370,7 +354,7 @@ class CantonController {
                 return
             }//no existe el objeto
 
-            if(cantonInstance?.numero?.toInteger() == params.numero.toInteger()){
+            if(cantonInstance?.id?.toInteger() == params.id.toInteger()){
                 cantonInstance.properties = params
             }else{
                 render "no_Ya existe un cantón registrado con este número"
@@ -392,6 +376,7 @@ class CantonController {
         [cantonInstance: cantonInstance]
     } //show
 
+   @Transactional
     def borrarCanton_ajax () {
         def canton = geografia.Canton.get(params.id)
 
@@ -399,7 +384,7 @@ class CantonController {
             canton.delete(flush: true)
             render "ok"
         }catch(e){
-            println("error al borrar la canton " + e)
+            println("error al borrar el canton " + e)
             render "no"
         }
     }
