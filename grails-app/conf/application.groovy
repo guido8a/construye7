@@ -47,6 +47,9 @@ grails.plugin.springsecurity.controllerAnnotations.staticRules = [
         [pattern: '/canton/**', access: ['ROLE_ADMINISTRADOR DE SOFTWARE']],
         [pattern: '/parroquia/**', access: ['ROLE_ADMINISTRADOR DE SOFTWARE']],
         [pattern: '/comunidad/**', access: ['ROLE_ADMINISTRADOR DE SOFTWARE']],
+        [pattern: '/tipoItem/**', access: ['ROLE_ADMINISTRADOR DE SOFTWARE']],
+        [pattern: '/unidad/**', access: ['ROLE_ADMINISTRADOR DE SOFTWARE']],
+        [pattern: '/grupo/**', access: ['ROLE_ADMINISTRADOR DE SOFTWARE']],
 //        "cualquier rol que no esté vacío"
 //        [pattern: '/inicio/**', access: ["authentication.authenticated"]]
 
