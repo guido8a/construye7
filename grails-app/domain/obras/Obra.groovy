@@ -8,6 +8,7 @@ import item.Lugar
 import janus.Departamento
 import janus.Direccion
 import pac.CodigoComprasPublicas
+import pac.Presupuesto
 import seguridad.Persona
 
 //import janus.construye.Empresa

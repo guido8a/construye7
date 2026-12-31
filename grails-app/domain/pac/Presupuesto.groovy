@@ -1,4 +1,4 @@
-package obras
+package pac
 
 import grails.plugins.orm.auditable.Auditable
 import pac.Anio
